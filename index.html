@@ -163,17 +163,19 @@ button.it:hover .tip{opacity:1}
 .pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 @media(max-width:1000px){.pcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pcs{grid-template-columns:1fr}}
-.pc{perspective:1400px;aspect-ratio:4/3;cursor:pointer;outline-offset:4px}
-.pc .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.pc{perspective:1400px;cursor:pointer;outline-offset:4px}
+.pc .in{display:grid;transition:transform .8s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
 .pc.flip .in{transform:rotateY(180deg)}
-.pc .fr,.pc .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px #18233b1f}
-.pc .fr{display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;background:var(--ink)}
-.pc .fr svg,.pc .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pc .fr::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#0000,#0f1626d9)}
-.pc .fr small,.pc .fr b{position:relative;z-index:1}
-.pc .fr small{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.06em;opacity:.9}
-.pc .fr b{font-size:clamp(21px,2.2vw,26px);line-height:1.1;letter-spacing:-.01em}
-.pc .bk{transform:rotateY(180deg);background:#fffdf7;display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;padding:18px;color:var(--ink)}
+.pc .fr,.pc .bk{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px #18233b1f}
+.pc .fr{display:flex;flex-direction:column;background:#fffdf7;color:var(--ink)}
+/* slide covers are 16:9: show the whole slide, never crop */
+.pc .cv{position:relative;aspect-ratio:16/9;background:#e9edf3;overflow:hidden}
+.pc .cv svg,.pc .cv img{position:absolute;inset:0;width:100%;height:100%}
+.pc .cv img{object-fit:contain;background:#fff}
+.pc .cap{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1;border-top:1px solid var(--line)}
+.pc .cap small{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mut)}
+.pc .cap b{font-size:clamp(18px,1.8vw,21px);line-height:1.2;letter-spacing:-.01em}
+.pc .bk{transform:rotateY(180deg);min-height:100%;background:#fffdf7;display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;padding:18px;color:var(--ink)}
 .pc .bk .txt{border-right:1px solid var(--line);padding-right:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
 .pc .bk h4{margin:0;font-size:17px;line-height:1.2}
 .pc .bk dl{margin:0;font-size:14px;line-height:1.4}
@@ -547,7 +549,7 @@ const pal=[['#2f4a6d','#f0a02b'],['#1f7a7a','#9fd3c7'],['#c8432f','#f6c25b'],['#
 const scene=(a,b)=>`<svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMax slice"><rect width="300" height="225" fill="${b}"/><circle cx="220" cy="70" r="34" fill="#fff6"/><path d="M0 140 C60 110 110 150 170 125 S260 110 300 130 V225 H0z" fill="${a}" opacity=".55"/><path d="M0 170 C70 145 140 185 200 160 S280 150 300 160 V225 H0z" fill="${a}"/></svg>`;
 const renderCases=rows=>{const list=rows.filter(r=>r.title);
  $('#pcs').innerHTML=list.map((p,i)=>{const [a,b]=pal[i%pal.length];const img=driveImg(p.coverimage);const deck=safeUrl(p.drivelink);
-  return `<div class="pc" role="button" tabindex="0" aria-label="${esc(p.title)}: click to flip"><div class="in"><div class="fr">${scene(a,b)}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${p.type?`<span class="kind">${esc(p.type)}</span>`:''}<span class="flipme">FLIP ↻</span><small>CASE ${String(i+1).padStart(2,'0')}</small><b>${esc(p.title)}</b></div><div class="bk"><div class="txt"><h4>${esc(p.title)}</h4><dl><dt>PROBLEM</dt><dd>${esc(p.problem)}</dd><dt>OUTCOME</dt><dd>${esc(p.outcome)}</dd></dl>${deck?`<a href="${esc(deck)}" target="_blank" rel="noopener">Open the deck ↗</a>`:''}</div><div class="ps">CASE<br>${String(i+1).padStart(2,'0')}</div></div></div></div>`}).join('');
+  return `<div class="pc" role="button" tabindex="0" aria-label="${esc(p.title)}: click to flip"><div class="in"><div class="fr"><div class="cv">${scene(a,b)}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${p.type?`<span class="kind">${esc(p.type)}</span>`:''}<span class="flipme">FLIP ↻</span></div><div class="cap"><small>CASE ${String(i+1).padStart(2,'0')}</small><b>${esc(p.title)}</b></div></div><div class="bk"><div class="txt"><h4>${esc(p.title)}</h4><dl><dt>PROBLEM</dt><dd>${esc(p.problem)}</dd><dt>OUTCOME</dt><dd>${esc(p.outcome)}</dd></dl>${deck?`<a href="${esc(deck)}" target="_blank" rel="noopener">Open the deck ↗</a>`:''}</div><div class="ps">CASE<br>${String(i+1).padStart(2,'0')}</div></div></div></div>`}).join('');
  document.querySelectorAll('.pc').forEach(c=>{const t=()=>c.classList.toggle('flip');c.onclick=e=>{if(!e.target.closest('a'))t()};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}})};
 renderCases(SHEET_SNAPSHOT);
 fetch(SHEET_CSV_URL).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const rows=parseCSV(t);if(rows.some(r=>r.title))renderCases(rows)}).catch(()=>{});
