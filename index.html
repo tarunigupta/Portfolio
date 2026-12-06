@@ -277,7 +277,7 @@ button.it:hover .tip{opacity:1}
 .spread{display:none;grid-template-columns:1fr 1fr;background:#fffaf0;border-radius:12px;box-shadow:0 18px 40px #18233b22;min-height:480px;background-image:linear-gradient(90deg,#0000 calc(50% - 14px),#00000012 50%,#0000 calc(50% + 14px)),repeating-linear-gradient(#0000 0 31px,#e9dfcc 31px 32px)}
 .spread.on{display:grid;animation:turn .7s cubic-bezier(.4,.2,.2,1)}
 @keyframes turn{from{opacity:.2;transform:rotateY(-10deg)}}
-.page{padding:clamp(22px,3.5vw,44px);position:relative;transition:opacity .5s .25s;font-family:"Instrument Sans",sans-serif}
+.page{padding:clamp(22px,3.5vw,44px);position:relative;transition:opacity .5s .25s;font:500 22px/1.25 Caveat,cursive;color:#2e3c5c}
 .page h3{font:700 clamp(32px,3.8vw,46px)/1 Caveat,cursive;color:var(--ink);margin:0 0 12px}
 .page p{margin:0 0 12px}
 .hand{font:500 22px/1.25 Caveat,cursive;color:#2e3c5c}
@@ -321,7 +321,7 @@ button.it:hover .tip{opacity:1}
 .final{background:var(--ink);color:var(--paper);padding-block:clamp(52px,7vw,92px) calc(28px + env(safe-area-inset-bottom,0px))}
 .final h2{font-size:clamp(40px,6vw,74px);letter-spacing:-.03em;line-height:1;margin:0 0 8px;font-weight:800}
 .final .sub{color:#b8c2d6;margin:0 0 30px;font-size:18px}
-.ticket{display:grid;grid-template-columns:minmax(0,1fr) 220px;background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden;max-width:900px}
+.ticket{display:grid;grid-template-columns:230px minmax(0,1fr) 240px;background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden;max-width:900px}
 .ticket .l{padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ticket .l div span{display:block;font:600 11px "IBM Plex Mono",monospace;color:var(--mut)}
 .ticket .l div b{font-size:18px}
@@ -346,21 +346,87 @@ button.it:hover .tip{opacity:1}
 .tags span{font:600 12px "IBM Plex Mono",monospace;background:#e9eef5;padding:5px 10px;border-radius:6px}
 @media(max-width:760px){.tk{grid-template-columns:112px minmax(0,1fr)}.tk::before,.tk::after{left:103px}.tk .n{padding:14px}.tk .lb{display:none}.tk .s{display:none}.ticket{grid-template-columns:1fr}.ticket .r{border-left:0;border-top:2px dashed #c9d3e2}.ticket .l{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* ticket photo + contact buttons */
+.ticket .ph{position:relative;background:#e9e2d2;min-height:260px}
+.ticket .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.ticket .ph span{position:absolute;left:10px;bottom:10px;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.1em;background:#fffdf7e6;color:var(--ink);padding:3px 7px;border-radius:4px}
+.ticket .r a{display:flex;align-items:center;justify-content:center;gap:8px}
+.ticket .r a.wa{background:#1f9e5a;color:#fff}
+.ticket .l{align-content:center}
+@media(max-width:1000px){.ticket{grid-template-columns:190px minmax(0,1fr)}.ticket .r{grid-column:1/-1;border-left:0;border-top:2px dashed #c9d3e2;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:600px){.ticket{grid-template-columns:1fr}.ticket .ph{min-height:0;aspect-ratio:4/3}.ticket .r{grid-template-columns:1fr 1fr}}
+
+/* journal: every page in the same handwriting */
+.page .lesson b{font:700 24px/1.15 Caveat,cursive;color:var(--ink)}
+.page .lesson span{font-size:21px;color:#4d566b}
+.page .chips span{font:600 19px/1.1 Caveat,cursive;color:#2e3c5c}
+.page .stub b{font:700 26px Caveat,cursive}
+.page .tape em{font-size:20px}
+
+/* filled rubber-stamp ink */
+.st .ink{border:0;background:var(--c);color:#fff;mix-blend-mode:normal;box-shadow:0 6px 14px -6px var(--c);text-shadow:0 1px 0 #0000001f}
+.st .ink::before{content:"";position:absolute;inset:6px;border:2px dashed #ffffffb8;border-radius:inherit;pointer-events:none}
+.st .ink::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.5;background:radial-gradient(circle at 20% 30%,#fffdf6 0 1.1px,#0000 1.6px) 0 0/13px 11px,radial-gradient(circle at 70% 60%,#fffdf6 0 .9px,#0000 1.4px) 3px 5px/17px 19px,radial-gradient(circle at 40% 80%,#fffdf6 0 1.4px,#0000 2px) 7px 2px/29px 23px}
+.st .ink small{color:#fffffff0}
+.st.on .ink{opacity:1}
+.st .ghost{border-color:color-mix(in srgb,var(--c) 45%,#d9cfba);color:color-mix(in srgb,var(--c) 55%,#b1a68e)}
+
+/* hero stays on screen while the desk tidies, then the page scrolls on */
+.pin{height:calc(100svh - var(--navh) + 40svh)}
+.pin>.hero{position:sticky;top:var(--navh)}
+.settled [data-id=polaroid]{width:15%}
+@media(prefers-reduced-motion:reduce){.pin{height:auto}.pin>.hero{position:relative;top:0}}
+
+/* runway: the plane taxis and takes off as you scroll into Ventures */
+.runway{position:relative;height:clamp(210px,26vw,300px);overflow:hidden;background:linear-gradient(#fbfaf7 0,#f3ead9 70%,#efe6d6 100%);border-top:2px solid var(--ink)}
+.cloud{position:absolute;width:120px;height:34px;border-radius:40px;background:#fff;box-shadow:30px -14px 0 4px #fff,64px -4px 0 -2px #fff;opacity:.9}
+.tower{position:absolute;right:7%;bottom:58px;width:26px;height:70px;background:linear-gradient(90deg,#c9bfae,#e7dfd0);border-radius:3px 3px 0 0}
+.tower i{position:absolute;left:-10px;right:-10px;top:-16px;height:18px;background:#2d4170;border-radius:5px 5px 2px 2px;box-shadow:inset 0 -6px 0 #f0a02b}
+.strip{position:absolute;left:0;right:0;bottom:0;height:58px;background:#2b2f36;box-shadow:inset 0 6px 0 #3b4049}
+.strip::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;background:repeating-linear-gradient(90deg,#fffdf6 0 38px,#0000 38px 70px)}
+.strip::after{content:"";position:absolute;left:0;right:0;top:4px;height:4px;background:radial-gradient(circle,#ffcf6b 0 2.4px,#0000 3px) 0 0/44px 4px}
+.rw-l{position:absolute;left:max(5vw,16px);bottom:8px;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.14em;color:#c9cfda}
+.rw-n{position:absolute;right:max(5vw,16px);bottom:6px;font:800 18px Archivo,sans-serif;color:#fffdf6;opacity:.85}
+.plane{position:absolute;left:0;bottom:48px;width:clamp(130px,16vw,200px);transform-origin:70% 70%;will-change:transform;filter:drop-shadow(0 6px 6px #0000002a)}
+.shadow{position:absolute;left:0;bottom:44px;width:clamp(110px,13vw,160px);height:10px;border-radius:50%;background:#0000004d;filter:blur(3px);will-change:transform,opacity}
+.vent{border-top:0}
+
+/* phone hero: one clean tagline, objects on their own grid */
+.ptag{display:none}
+@media(max-width:640px){
+.ptag{display:block;margin:0 auto;max-width:34em;text-align:center;font:700 17px/1.25 "Instrument Sans",sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:#2e2a26;text-wrap:balance}
+.ptag i{display:block;font:600 22px/1.1 Caveat,cursive;text-transform:none;color:var(--plum);margin-top:4px}
+.board [data-id^=h]{display:none!important}
+.hero{gap:14px}
+.board{width:min(100%,calc((100svh - var(--navh) - var(--barh) - 110px)*.8))}}
+
+@media(max-width:700px){
+.dep{padding:10px;border-radius:16px}
+.dr{background:#18233b;border:1px solid #2a3653;border-radius:14px;padding:14px 16px;margin-bottom:10px;gap:6px 10px;align-items:center}
+.dr:last-child{margin-bottom:0;border-bottom:1px solid #2a3653}
+.dr .tile{background:none;box-shadow:none;padding:0;border-radius:0}
+.dr .c-car{font:800 20px/1.15 Archivo,sans-serif;letter-spacing:.01em;color:#fffdf6}
+.dr .c-role{font:600 13.5px/1.3 "Instrument Sans",sans-serif;letter-spacing:.06em;color:#b8c4da}
+.dr .c-yr{font:600 13px "IBM Plex Mono",monospace;color:#9fb0cc;align-self:end}
+.dr .c-hi{font:700 13.5px/1.25 "IBM Plex Mono",monospace;color:var(--sun);justify-content:flex-end;text-align:right}
+.dr .status{justify-self:end;padding:6px 10px;font-size:11px}}
+
 </style>
 
 <div class="flash" id="flash"></div>
 <nav class="nav" aria-label="Primary"><a class="mono-b" href="#top" aria-label="Back to top">TG</a><div class="pill" id="pill"><a href="#impact">Impact</a><a href="#experience">Experience</a><a href="#ventures">Ventures</a><a href="#cases">Case studies</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
 
-<header class="hero g" id="top">
+<div class="pin" id="pin"><header class="hero g" id="top">
+ <p class="ptag">Businesses are journeys with messy routes &amp; missed connections. <i>I plan the itinerary that gets them there.</i></p>
  <div class="board" id="board">
   <div class="center"><h2>Taruni Gupta</h2><p>Strategy &amp; Operations · PGP, Masters' Union '27</p><p class="s">5+ years turning messy routes into itineraries that land on time.</p></div>
  </div>
  <div class="bar">
-  <div class="who"><h1>Taruni Gupta</h1><p>Strategy &amp; Operations · PGP, Masters' Union '27</p><span class="open"><i></i>Open to strategy &amp; ops roles</span></div>
+  <div class="who"><h1>Taruni Gupta</h1><p>Strategy &amp; Operations · PGP, Masters' Union '27</p><span class="open"><i></i>Open to Founder&rsquo;s Office &amp; CoS roles</span></div>
   <div class="dock"><button id="wander" aria-pressed="true" aria-label="Wander mode"><span>Wander mode</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></button><button id="settle" aria-pressed="false" aria-label="Settle mode"><span>Settle mode</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 13h18"/></svg></button></div>
   <div class="ctas"><a class="o" href="Taruni_Gupta_CV.pdf">Resume ↓</a><a class="p" href="#contact">Let's talk</a></div>
  </div>
-</header>
+</header></div>
 <div class="torn"></div>
 
 <main class="below">
@@ -378,6 +444,7 @@ button.it:hover .tip{opacity:1}
  </div>
  <div class="edu" id="edu"></div></div></section>
 
+<div class="runway" id="runway" aria-hidden="true"><span class="cloud" style="left:12%;top:18%"></span><span class="cloud" style="left:58%;top:10%;transform:scale(.7)"></span><span class="cloud" style="left:82%;top:30%;transform:scale(.9)"></span><div class="tower"><i></i></div><div class="strip"><span class="rw-l">NOW DEPARTING &middot; VENTURES</span><span class="rw-n">27R</span></div><div class="shadow" id="pshadow"></div><svg class="plane" id="plane" viewBox="0 0 200 72" aria-hidden="true"><defs><linearGradient id="fz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef1f6"/><stop offset="1" stop-color="#c9d1dd"/></linearGradient></defs><g class="gear" stroke="#3a3f48" stroke-width="2.4"><path d="M72 46v12M156 46v12"/></g><g class="gear" fill="#22262d"><circle cx="72" cy="61" r="4"/><circle cx="156" cy="61" r="4"/></g><path d="M20 32 6 6h16l26 26z" fill="#5b1f33"/><path d="M18 40 2 48h20l16-6z" fill="#3f1423"/><path d="M12 39c0-7 18-10 48-10h100c18 0 32 5 36 10-4 5-18 9-36 9H34c-14 0-22-4-22-9z" fill="url(#fz)"/><path d="M30 42h150" stroke="#f0a02b" stroke-width="2.4"/><g fill="#2d4170"><rect x="60" y="33" width="4.4" height="4.4" rx="1.4"/><rect x="69" y="33" width="4.4" height="4.4" rx="1.4"/><rect x="78" y="33" width="4.4" height="4.4" rx="1.4"/><rect x="87" y="33" width="4.4" height="4.4" rx="1.4"/><rect x="96" y="33" width="4.4" height="4.4" rx="1.4"/><rect x="105" y="33" width="4.4" height="4.4" rx="1.4"/><rect x="114" y="33" width="4.4" height="4.4" rx="1.4"/><rect x="123" y="33" width="4.4" height="4.4" rx="1.4"/><rect x="132" y="33" width="4.4" height="4.4" rx="1.4"/><rect x="141" y="33" width="4.4" height="4.4" rx="1.4"/><rect x="150" y="33" width="4.4" height="4.4" rx="1.4"/><rect x="159" y="33" width="4.4" height="4.4" rx="1.4"/></g><path d="M176 33.5l12 3.2-12 1.3z" fill="#18233b"/><path d="M84 41h36l-22 24H86z" fill="#b9c3d2"/><ellipse cx="104" cy="51" rx="12" ry="4.6" fill="#8e9aad"/></svg></div>
 <section class="sec g vent" id="ventures"><div class="wrap"><h2>Ventures I&rsquo;ve built</h2><p class="sub">Masters&rsquo; Union venture-building track: real products, real customers, my own P&amp;L. One has shipped; the next is being packed.</p><div class="route" aria-hidden="true"><span class="dot"></span><span class="nm">01 SAADGI · SHIPPED</span><span class="ln"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></span><span class="nm">02 JUST A DATE · BUILDING</span><span class="dot o"></span></div><div class="parcels"><article class="parcel p1"><div class="pst" style="--c:var(--red)">DELIVERED<small>₹3L · MONTH 1</small></div><div class="vlabel"><div class="vlh"><span>SHIP FROM · MASTERS&rsquo; UNION</span><span>VENTURE 01</span></div><div class="vlogo"><div class="mk" style="background:#5b1f33"><svg viewBox="0 0 32 32" width="32" height="32"><path d="M16 3.5c3.2 4 3 6.6 0 8.6-3-2-3.2-4.6 0-8.6z" fill="#f6c25b"/><path d="M16 6.5c1.4 2 1.3 3.4 0 4.4-1.3-1-1.4-2.4 0-4.4z" fill="#fff3cf"/><path d="M16 12v2.2" stroke="#3b2a1a" stroke-width="1.2"/><rect x="10.5" y="14" width="11" height="14" rx="2.2" fill="#fbe9d0"/><path d="M10.5 18.5h11" stroke="#e8cfae" stroke-width="1.4"/></svg></div><div><h3>Saadgi</h3><p>Candles, tumblers and lifestyle d&eacute;cor, curated and shipped to your door.</p></div></div><dl class="kv"><div><dt>FIRST MONTH</dt><dd class="big">₹3L</dd></div><div><dt>MODEL</dt><dd>D2C drop-shipping, zero inventory</dd></div><div><dt>CATEGORY</dt><dd>Lifestyle &amp; home d&eacute;cor</dd></div><div><dt>STATUS</dt><dd>Launched &amp; sold</dd></div></dl><p class="vnote"><b>What I did:</b> picked a tight, curated range and ran go-to-market from launch to first sales.</p><div class="bcode"><i></i><span>TRK · SAADGI-01</span></div></div></article><article class="parcel p2"><div class="pst" style="--c:var(--teal)"><i></i>IN TRANSIT<small>BUILDING NOW</small></div><div class="vlabel"><div class="vlh"><span>SHIP FROM · MASTERS&rsquo; UNION</span><span>VENTURE 02</span></div><div class="vlogo"><div class="mk" style="background:#f3e3c3"><svg viewBox="0 0 32 32" width="34" height="34"><ellipse cx="16" cy="17.5" rx="7" ry="11" fill="#7a3f18" transform="rotate(28 16 17.5)"/><ellipse cx="14.4" cy="14" rx="2" ry="6" fill="#a35a2a" opacity=".55" transform="rotate(28 14.4 14)"/><path d="M11.2 10.8c3 4.8 6.6 9.4 9.4 14" stroke="#f3d29a" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M21.5 5.5c.6 2.2-.6 3.4-2.8 4" stroke="#3d6b3a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div><div><h3>Just A Date</h3><p>Filled date snacks, made to be gifted.</p></div></div><dl class="kv"><div><dt>PRODUCT</dt><dd>Filled dates</dd></div><div><dt>CATEGORY</dt><dd>Gifting</dd></div><div><dt>REPLACES</dt><dd>Chocolate &amp; mithai boxes</dd></div><div><dt>STATUS</dt><dd>In development</dd></div></dl><p class="vnote"><b>The bet:</b> gifting defaults to chocolate or mithai. Just A Date makes the filled date the indulgent alternative.</p><div class="bcode"><i></i><span>TRK · JAD-02</span></div></div></article></div><p class="vcta">Want the numbers behind these? <a href="#contact">Ask me for the venture decks →</a></p></div></section>
 
 <section class="sec g" id="cases"><div class="wrap"><h2>Strategy case studies</h2><p class="sub">GTM, category and market strategy decks. Click a postcard for the problem and outcome, then open the full deck.</p><div class="pcs" id="pcs"></div></div></section>
@@ -412,10 +479,10 @@ button.it:hover .tip{opacity:1}
 </div></section>
 </main>
 
-<footer class="final g" id="contact"><div class="wrap"><h2>Final boarding call</h2><p class="sub">Hiring for strategy, operations or a 0→1 role? Let's talk.</p>
- <div class="ticket"><div class="l mono"><div><span>PASSENGER</span><b>You</b></div><div><span>DESTINATION</span><b>Coffee chat</b></div><div><span>WITH</span><b>Taruni Gupta</b></div><div><span>FROM</span><b>Anywhere</b></div><div><span>GATE</span><b>Gurugram</b></div><div><span>BOARDING</span><b>Now</b></div></div>
- <div class="r"><a href="mailto:taruni.gupta2027@mastersunion.org">Email</a><a class="o" href="https://www.linkedin.com/in/taruni-gupta/">LinkedIn ↗</a><a class="o" href="Taruni_Gupta_CV.pdf">Resume ↗</a></div></div>
- <div class="base"><span>taruni.gupta2027@mastersunion.org</span><span id="src">© 2026 Taruni Gupta</span></div></div></footer>
+<footer class="final g" id="contact"><div class="wrap"><h2>Final boarding call</h2><p class="sub">Hiring for a Founder&rsquo;s Office or Chief of Staff role? Let&rsquo;s talk.</p>
+ <div class="ticket"><div class="ph"><img src="taruni.jpg" alt="Taruni Gupta"><span>PASSENGER PHOTO</span></div><div class="l mono"><div><span>PASSENGER</span><b>You</b></div><div><span>DESTINATION</span><b>15-min chat</b></div><div><span>WITH</span><b>Taruni Gupta</b></div><div><span>FROM</span><b>Anywhere</b></div><div><span>GATE</span><b>Gurugram</b></div><div><span>BOARDING</span><b>Now</b></div></div>
+ <div class="r"><a id="book" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Book a 15-min call</a><a class="wa" href="https://wa.me/917568622205?text=Hi%20Taruni%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20chat." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a><a class="o" href="mailto:taruni.gupta2027@mastersunion.org">Email</a><a class="o" href="https://www.linkedin.com/in/taruni-gupta/">LinkedIn ↗</a><a class="o" href="Taruni_Gupta_CV.pdf">Resume ↗</a></div></div>
+ <div class="base"><span>taruni.gupta2027@mastersunion.org &middot; WhatsApp +91 75686 22205</span><span id="src">© 2026 Taruni Gupta</span></div></div></footer>
 
 <div class="drawer" id="drawer" hidden><div class="bg" data-close></div><aside role="dialog" aria-modal="true" aria-labelledby="dr-t"><button class="x" data-close aria-label="Close">×</button><div id="dr-body"></div></aside></div>
 
@@ -442,6 +509,8 @@ const SHEET_SNAPSHOT=[
 /* Optional: swap any desk object for a photo cutout you own (transparent PNG next to this file).
    e.g. const OBJ_IMG={camera:'img/camera.png',globe:'img/globe.png'}; */
 const OBJ_IMG={};
+/* Paste a Google Calendar appointment-schedule link here to use it instead of the pre-filled invite. */
+const BOOKING_URL='';
 
 const ICON={'plane':'<path d="M2 21h20"/><path d="M6.4 17.4 3.5 17 2 13.6l1.2-.6a2 2 0 0 1 1.8 0l.6.3a2 2 0 0 0 1.8 0L9 12 6 6.3l1-.5a2 2 0 0 1 2 .2l4 3a2 2 0 0 0 2.1.2l4.2-2a2.4 2.4 0 0 1 1.7-.2l.6.2a1.4 1.4 0 0 1 .8 2l-.4.7a2.4 2.4 0 0 1-1 1L7.6 17.2a2 2 0 0 1-1.2.2z"/>','euro':'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4.2 4.2 0 1 0 0 6.8"/><path d="M7 10.8h6.5M7 13.4h6.5"/>','cal':'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.2 2 2 4-4"/>','head':'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.8" y="14" width="4.4" height="6.5" rx="1.6"/><rect x="16.8" y="14" width="4.4" height="6.5" rx="1.6"/><path d="M19 20.5a3 3 0 0 1-3 2h-2.5"/>','team':'<circle cx="9" cy="8" r="3.4"/><path d="M2.6 20a6.4 6.4 0 0 1 12.8 0"/><path d="M15.8 4.7a3.4 3.4 0 0 1 0 6.6"/><path d="M18.4 14.6A6.4 6.4 0 0 1 21.4 20"/>'};
 const IMPACT=[
@@ -468,19 +537,19 @@ suitcase:`<svg viewBox="0 0 124 108"><defs><linearGradient id="sc1" x1="0" y1="0
 sketch:`<svg viewBox="0 0 104 104"><defs><linearGradient id="sk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#f0e9da"/></linearGradient><linearGradient id="sk2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d9496"/><stop offset=".5" stop-color="#eef1f2"/><stop offset="1" stop-color="#7e8587"/></linearGradient><linearGradient id="sk3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3f48"/><stop offset=".45" stop-color="#6b7380"/><stop offset="1" stop-color="#22262d"/></linearGradient></defs><rect x="10" y="7" width="90" height="94" rx="3" fill="#d9cfbb"/><rect x="8" y="5" width="90" height="94" rx="3" fill="url(#sk1)" stroke="#e2d8c3"/>${Array.from({length:9},(_,i)=>`<rect x="4" y="${10+i*10}" width="10" height="4" rx="2" fill="url(#sk2)"/>`).join('')}<g id="sketchM" fill="none" stroke="#5b1f33" stroke-width="1" transform="translate(54 52)"></g><g transform="rotate(-62 86 78)"><rect x="60" y="75" width="44" height="6" rx="3" fill="url(#sk3)"/><path d="M104 75l8 3-8 3z" fill="#d8b47a"/><path d="M110 77.3l2 .7-2 .7z" fill="#222"/><rect x="66" y="74" width="3" height="8" fill="#c9a24a"/></g></svg>`
 };
 const items=[
- {id:'camera',w:'11%',x:'3%',y:'5%',pw:'22%',px:'4%',py:'3%',sx:'2%',sy:'6%',r:-4,tip:'Click to snap a photo',btn:1},
- {id:'polaroid',html:`<div class="polaroid" id="pol"><img src="taruni.jpg" alt="Taruni"><em>Taruni, 2026</em></div>`,w:'11%',x:'4%',y:'31%',pw:'24%',px:'72%',py:'26%',sx:'15%',sy:'3%',r:0},
+ {id:'camera',w:'11%',x:'3%',y:'5%',pw:'26%',px:'3%',py:'4%',sx:'2%',sy:'6%',r:-4,tip:'Click to snap a photo',btn:1},
+ {id:'polaroid',html:`<div class="polaroid" id="pol"><img src="taruni.jpg" alt="Taruni"><em>Taruni, 2026</em></div>`,w:'11%',x:'4%',y:'31%',pw:'24%',px:'58%',py:'28%',sx:'15%',sy:'3%',r:0},
  {id:'h1',html:`<div class="hl">Businesses are<br>journeys</div>`,w:'21%',x:'17%',y:'8%',pw:'48%',px:'30%',py:'5%',sx:'17%',sy:'8%'},
- {id:'passport',w:'9%',x:'41%',y:'5%',pw:'18%',px:'6%',py:'22%',sx:'89%',sy:'4%',r:6,tip:'Click to get a stamp',btn:1},
- {id:'chai',w:'5.5%',x:'54%',y:'9%',pw:'11%',px:'82%',py:'5%',sx:'4%',sy:'40%',r:0,tip:'Click for cutting chai',btn:1},
- {id:'globe',w:'10%',x:'70%',y:'4%',pw:'21%',px:'50%',py:'22%',sx:'89%',sy:'30%',r:0,tip:'Click to spin the world',btn:1},
- {id:'compass',w:'9%',x:'87%',y:'9%',pw:'18%',px:'76%',py:'44%',sx:'2%',sy:'66%',r:0,tip:'Click to find north',btn:1},
+ {id:'passport',w:'9%',x:'41%',y:'5%',pw:'19%',px:'35%',py:'3%',sx:'89%',sy:'4%',r:6,tip:'Click to get a stamp',btn:1},
+ {id:'chai',w:'5.5%',x:'54%',y:'9%',pw:'11%',px:'61%',py:'8%',sx:'4%',sy:'40%',r:0,tip:'Click for cutting chai',btn:1},
+ {id:'globe',w:'10%',x:'70%',y:'4%',pw:'22%',px:'76%',py:'2%',sx:'89%',sy:'30%',r:0,tip:'Click to spin the world',btn:1},
+ {id:'compass',w:'9%',x:'87%',y:'9%',pw:'20%',px:'78%',py:'36%',sx:'2%',sy:'66%',r:0,tip:'Click to find north',btn:1},
  {id:'h2',html:`<div class="hl">with messy<br>routes</div>`,w:'17%',x:'56%',y:'31%',pw:'40%',px:'30%',py:'40%',sx:'56%',sy:'31%'},
- {id:'suitcase',w:'14%',x:'3%',y:'55%',pw:'28%',px:'4%',py:'72%',sx:'13%',sy:'80%',r:-3,tip:'Click to pack',btn:1},
- {id:'pass',w:'21%',x:'22%',y:'38%',pw:'44%',px:'8%',py:'54%',sx:'70%',sy:'84%',r:-5,tip:'Boarding: DEL → SIN',btn:1},
+ {id:'suitcase',w:'14%',x:'3%',y:'55%',pw:'32%',px:'3%',py:'62%',sx:'13%',sy:'80%',r:-3,tip:'Click to pack',btn:1},
+ {id:'pass',w:'21%',x:'22%',y:'38%',pw:'52%',px:'3%',py:'33%',sx:'70%',sy:'84%',r:-5,tip:'Boarding: DEL → SIN',btn:1},
  {id:'h3',html:`<div class="hl">&amp; missed<br>connections</div>`,w:'19%',x:'22%',y:'66%',pw:'42%',px:'54%',py:'60%',sx:'22%',sy:'66%'},
- {id:'sketch',w:'13%',x:'46%',y:'56%',pw:'26%',px:'38%',py:'74%',sx:'40%',sy:'82%',r:4,tip:'Click to sketch',btn:1},
- {id:'note',html:`<div class="sticky">To-do<br>✓ P&amp;L recon<br>✓ vendor call<br>☐ pack for SIN</div>`,w:'10%',x:'62%',y:'58%',pw:'22%',px:'72%',py:'78%',sx:'88%',sy:'78%',r:3},
+ {id:'sketch',w:'13%',x:'46%',y:'56%',pw:'28%',px:'38%',py:'60%',sx:'40%',sy:'82%',r:4,tip:'Click to sketch',btn:1},
+ {id:'note',html:`<div class="sticky">To-do<br>✓ P&amp;L recon<br>✓ vendor call<br>☐ pack for SIN</div>`,w:'10%',x:'62%',y:'58%',pw:'25%',px:'72%',py:'62%',sx:'88%',sy:'78%',r:3},
  {id:'h4',html:`<div class="hl"><i>I plan the itinerary</i>that gets them<br>there</div>`,w:'22%',x:'75%',y:'62%',pw:'0%',px:'-60%',py:'90%',sx:'75%',sy:'62%'}];
 const board=$('#board');
 const art=id=>OBJ_IMG[id]?`<img src="${esc(OBJ_IMG[id])}" alt="">`:S[id];
@@ -507,7 +576,7 @@ const setMode=s=>{board.classList.toggle('settled',s);$('#settle').setAttribute(
 let userMode=null;
 $('#settle').onclick=()=>{userMode=true;setMode(true)};$('#wander').onclick=()=>{userMode=false;setMode(false)};
 /* scrolling down tidies the desk; back at the very top it scatters again (unless Settle was chosen) */
-addEventListener('scroll',()=>{const y=scrollY,on=board.classList.contains('settled');if(y>40&&!on)setMode(true);else if(y<6&&on&&userMode!==true)setMode(false)},{passive:true});
+addEventListener('scroll',()=>{const y=scrollY,on=board.classList.contains('settled');if(y>24&&!on)setMode(true);else if(y<6&&on&&userMode!==true)setMode(false)},{passive:true});
 
 /* ---------- nav highlight ---------- */
 const links=[...document.querySelectorAll('#pill a[href^="#"]')];
@@ -563,7 +632,7 @@ const skills=[["P&L Ownership","Commercial & Pricing Strategy","Program & Execut
 const tc=['#f0a02b','#9fd3c7','#f2b8a0','#c9d3e2','#f6d77a','#d8c4ea'];
 $('#bag1').innerHTML=skills[0].map((s,i)=>`<div class="tg" style="--c:${tc[i%6]}"><small>TAG 0${i+1}</small>${esc(s)}</div>`).join('');
 $('#bag2').innerHTML=skills[1].map((s,i)=>`<div class="tg" style="--c:${tc[(i+3)%6]}"><small>TAG 1${i+1}</small>${esc(s)}</div>`).join('');
-const st=[['Top 7%',"6,000+ teams · The Ken",'#c8432f','50%',-12],['Star Performer','TravClan','#1f7a7a','12px',8],['2nd Runner-up','Startup Weekend','#6a3fa0','50%',-6],['5th of 1,260+','Brand Storm, NMIMS','#c8432f','12px',-10],['Extra Mile','Achiever award','#1f7a7a','50%',10],['Anuga 2025','5 stands, client-recognised','#b07a12','12px',-4],['Guinness Record','JW Marriott team','#c8432f','50%',6],['12 of 240','Chaifeteria core team','#6a3fa0','12px',-8]];
+const st=[['Top 7%',"6,000+ teams · The Ken",'#e4572e','50%',-12],['Star Performer','TravClan','#0f9d8a','12px',8],['2nd Runner-up','Startup Weekend','#7b4ae2','50%',-6],['5th of 1,260+','Brand Storm, NMIMS','#e83f6f','12px',-10],['Extra Mile','Achiever award','#2274a5','50%',10],['Anuga 2025','5 stands, client-recognised','#d98e04','12px',-4],['Guinness Record','JW Marriott team','#2f9e44','50%',6],['12 of 240','Chaifeteria core team','#c8432f','12px',-8]];
 $('#stampgrid').innerHTML=st.map((s,i)=>`<button class="st${i<3?' on':''}" style="--c:${s[2]};--rad:${s[3]};--rot:${s[4]}deg" aria-label="Stamp: ${esc(s[0])}, ${esc(s[1])}"><span class="no">ENTRY ${String(i+1).padStart(2,'0')}</span><span class="ghost">${esc(s[0])}<small>${esc(s[1])}</small></span><span class="cta">TAP TO STAMP</span><div class="ink">${esc(s[0])}<small>${esc(s[1])}</small></div></button>`).join('');
 const stBtns=[...document.querySelectorAll('.st')];
 $('#stdots').innerHTML=stBtns.map(()=>'<i></i>').join('');
@@ -578,6 +647,25 @@ $('#stall').onclick=()=>stBtns.filter(b=>!b.classList.contains('on')).forEach((b
 stSync();
 const certs=[["Google AI Professional","Google · Jun '26"],["Claude 101","Anthropic · 2026"],["Anthropic Education","Anthropic · 2026"]];
 $('#visas').innerHTML=certs.map(c=>`<div class="visa"><div class="mono">CERTIFICATION</div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('');
+
+/* ---------- 15-min call link ---------- */
+{const d=new Date();do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6);
+ const p=n=>String(n).padStart(2,'0'),day=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`;
+ const url='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('15-min chat with Taruni Gupta')
+  +`&dates=${day}T053000Z/${day}T054500Z`+'&details='+encodeURIComponent("Quick intro call. Feel free to move the time; Taruni gets the invite.")
+  +'&add='+encodeURIComponent('taruni.gupta2027@mastersunion.org');
+ $('#book').href=safeUrl(BOOKING_URL)||url}
+
+/* ---------- runway take-off ---------- */
+{const rw=$('#runway'),pl=$('#plane'),sh=$('#pshadow'),gear=[...pl.querySelectorAll('.gear')];
+ const fly=()=>{const r=rw.getBoundingClientRect(),H=innerHeight;if(r.bottom<-50||r.top>H+50)return;
+  const p=Math.min(1,Math.max(0,(H-r.top)/(H+r.height*.4))),W=r.width,pw=pl.getBoundingClientRect().width;
+  const x=-pw+p*(W+pw*1.6),t=Math.max(0,(p-.42)/.58),y=-t*t*r.height*1.25,rot=-Math.min(16,t*42);
+  pl.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
+  sh.style.transform=`translateX(${x+pw*.12}px) scale(${1-t*.7})`;sh.style.opacity=String(Math.max(0,1-t*1.6));
+  gear.forEach(g=>g.style.opacity=t>.25?'0':'1')};
+ if(RM){pl.style.transform=`translate(${rw.clientWidth*.4}px,0)`;sh.style.transform=`translateX(${rw.clientWidth*.42}px)`}
+ else{addEventListener('scroll',fly,{passive:true});addEventListener('resize',fly);fly()}}
 
 /* ---------- journal ---------- */
 const book=$('#book'),spreads=[...book.querySelectorAll('.spread')];let pg=0;
