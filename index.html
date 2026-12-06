@@ -411,6 +411,26 @@ button.it:hover .tip{opacity:1}
 .dr .c-hi{font:700 13.5px/1.25 "IBM Plex Mono",monospace;color:var(--sun);justify-content:flex-end;text-align:right}
 .dr .status{justify-self:end;padding:6px 10px;font-size:11px}}
 
+/* luxury ink: deep jewel tones, champagne detailing */
+.st .ink{color:#fbf3e2;box-shadow:0 8px 18px -8px var(--c),inset 0 0 0 1px #ffffff1f;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 85%,#000))}
+.st .ink::before{border:1.5px solid #e9d3a1c0;outline:1px dashed #e9d3a180;outline-offset:3px}
+.st .ink::after{opacity:.28}
+.st .ink small{color:#e9d3a1}
+.st{background:#fffcf5}
+.dots i.on{background:#a8843a}
+
+/* journal pin */
+.bookstage{position:sticky}
+@media(max-width:780px){
+.spread{min-height:0}
+.book[data-side="0"] .page.r,.book[data-side="1"] .page.l{display:none}
+.book .page{min-height:430px}
+.cover{transition:transform 1s cubic-bezier(.6,.05,.2,1),opacity .5s .45s}
+.book.open .cover{opacity:0}
+.cover::after{right:22px}
+.lp{display:block}.lp .tape{float:left;width:112px;margin:4px 16px 10px 0}.lp::after{content:"";display:block;clear:both}
+.places{grid-template-columns:1fr 1fr}}
+
 </style>
 
 <div class="flash" id="flash"></div>
@@ -454,6 +474,7 @@ button.it:hover .tip{opacity:1}
 <section class="sec g" id="awards"><div class="wrap"><h2>Awards &amp; certifications</h2><p class="sub">Every stamp is a win. A few are already in; collect the rest.</p><div class="passhead"><div><div class="cnt"><b id="stc">3/8</b>STAMPS COLLECTED</div><div class="dots" id="stdots"></div></div><span class="hint" id="sthint">Tap a blank page to stamp it.</span><button class="stampall" id="stall"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2h6v8H9zM5 10h14v5H5zM3 15h18v4H3zM5 21h14v1H5z"/></svg>Stamp them all</button></div><div class="stamps" id="stampgrid"></div><div class="full" id="stfull"><span>Passport full: 8 wins, from a Guinness record to Top 7% of 6,000+ teams.</span><a href="#contact">Add your company&rsquo;s stamp →</a></div><div class="visas" id="visas"></div></div></section>
 
 <section class="sec g jr" id="about"><div class="wrap"><h2>About me</h2><p class="sub">My travel journal. It opens as you reach it; use the arrows to turn the page.</p>
+ <div class="bookpin" id="bookpin"><div class="bookstage" id="bookstage">
  <div class="book" id="book">
   <div class="spread on" data-s="0">
    <div class="page l"><div class="lp"><div class="tape"><img src="taruni.jpg" alt="Taruni Gupta"><em>me, mid-plan</em></div>
@@ -476,12 +497,13 @@ button.it:hover .tip{opacity:1}
    <span class="stk" style="left:12%;top:10%;background:var(--sun);color:var(--ink)">SIN</span><span class="stk" style="right:16%;bottom:12%;background:#9fd3c7;color:var(--ink);transform:rotate(10deg)">DEL</span></button>
  </div>
  <div class="pager"><button id="pgPrev" disabled>← Prev page</button><span id="pgNum">Page 1 of 2</span><button id="pgNext">Next page →</button></div>
+ </div></div>
 </div></section>
 </main>
 
 <footer class="final g" id="contact"><div class="wrap"><h2>Final boarding call</h2><p class="sub">Hiring for a Founder&rsquo;s Office or Chief of Staff role? Let&rsquo;s talk.</p>
  <div class="ticket"><div class="ph"><img src="taruni.jpg" alt="Taruni Gupta"><span>PASSENGER PHOTO</span></div><div class="l mono"><div><span>PASSENGER</span><b>You</b></div><div><span>DESTINATION</span><b>15-min chat</b></div><div><span>WITH</span><b>Taruni Gupta</b></div><div><span>FROM</span><b>Anywhere</b></div><div><span>GATE</span><b>Gurugram</b></div><div><span>BOARDING</span><b>Now</b></div></div>
- <div class="r"><a id="book" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Book a 15-min call</a><a class="wa" href="https://wa.me/917568622205?text=Hi%20Taruni%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20chat." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a><a class="o" href="mailto:taruni.gupta2027@mastersunion.org">Email</a><a class="o" href="https://www.linkedin.com/in/taruni-gupta/">LinkedIn ↗</a><a class="o" href="Taruni_Gupta_CV.pdf">Resume ↗</a></div></div>
+ <div class="r"><a id="book" href="https://calendar.app.google/ytcNLVYzUjACzuq19" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Book a 15-min call</a><a class="wa" href="https://wa.me/917568622205?text=Hi%20Taruni%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20chat." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a><a class="o" href="mailto:taruni.gupta2027@mastersunion.org">Email</a><a class="o" href="https://www.linkedin.com/in/taruni-gupta/">LinkedIn ↗</a><a class="o" href="Taruni_Gupta_CV.pdf">Resume ↗</a></div></div>
  <div class="base"><span>taruni.gupta2027@mastersunion.org &middot; WhatsApp +91 75686 22205</span><span id="src">© 2026 Taruni Gupta</span></div></div></footer>
 
 <div class="drawer" id="drawer" hidden><div class="bg" data-close></div><aside role="dialog" aria-modal="true" aria-labelledby="dr-t"><button class="x" data-close aria-label="Close">×</button><div id="dr-body"></div></aside></div>
@@ -510,7 +532,7 @@ const SHEET_SNAPSHOT=[
    e.g. const OBJ_IMG={camera:'img/camera.png',globe:'img/globe.png'}; */
 const OBJ_IMG={};
 /* Paste a Google Calendar appointment-schedule link here to use it instead of the pre-filled invite. */
-const BOOKING_URL='';
+const BOOKING_URL='https://calendar.app.google/ytcNLVYzUjACzuq19';
 
 const ICON={'plane':'<path d="M2 21h20"/><path d="M6.4 17.4 3.5 17 2 13.6l1.2-.6a2 2 0 0 1 1.8 0l.6.3a2 2 0 0 0 1.8 0L9 12 6 6.3l1-.5a2 2 0 0 1 2 .2l4 3a2 2 0 0 0 2.1.2l4.2-2a2.4 2.4 0 0 1 1.7-.2l.6.2a1.4 1.4 0 0 1 .8 2l-.4.7a2.4 2.4 0 0 1-1 1L7.6 17.2a2 2 0 0 1-1.2.2z"/>','euro':'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4.2 4.2 0 1 0 0 6.8"/><path d="M7 10.8h6.5M7 13.4h6.5"/>','cal':'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.2 2 2 4-4"/>','head':'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.8" y="14" width="4.4" height="6.5" rx="1.6"/><rect x="16.8" y="14" width="4.4" height="6.5" rx="1.6"/><path d="M19 20.5a3 3 0 0 1-3 2h-2.5"/>','team':'<circle cx="9" cy="8" r="3.4"/><path d="M2.6 20a6.4 6.4 0 0 1 12.8 0"/><path d="M15.8 4.7a3.4 3.4 0 0 1 0 6.6"/><path d="M18.4 14.6A6.4 6.4 0 0 1 21.4 20"/>'};
 const IMPACT=[
@@ -524,6 +546,24 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* =====================================================================
+   GOOGLE ANALYTICS 4
+   Paste your Measurement ID (GA4 > Admin > Data streams > Web) below.
+   Blank = nothing is sent. Every click, scroll milestone and section view
+   is sent as an event; see the list in track() calls below.
+   ===================================================================== */
+const GA_ID='';
+if(/^G-[A-Z0-9]+$/.test(GA_ID)){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(g);
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
+ let visits=1;try{visits=+(localStorage.getItem('tg_visits')||0)+1;localStorage.setItem('tg_visits',visits)}catch(e){}
+ gtag('set','user_properties',{visitor_type:visits>1?'returning':'new',visit_number:String(visits),device_touch:matchMedia('(pointer:coarse)').matches?'touch':'mouse',
+  prefers_dark:matchMedia('(prefers-color-scheme:dark)').matches?'yes':'no',language:navigator.language||'',timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||''});
+ gtag('config',GA_ID,{screen_size:`${screen.width}x${screen.height}`,viewport:`${innerWidth}x${innerHeight}`,referrer_host:(()=>{try{return document.referrer?new URL(document.referrer).hostname:'direct'}catch(e){return 'unknown'}})()})}
+const secOf=el=>{const x=el&&el.closest&&el.closest('section[id],header[id],footer[id],#runway');return x?x.id:'other'};
+const track=(name,params={})=>{try{const p=Object.assign({page_section:params.page_section||curSec,viewport_w:innerWidth},params);
+ if(window.gtag)gtag('event',name,p);if(location.hostname==='localhost'||location.hostname==='127.0.0.1')(window.__ga=window.__ga||[]).push([name,p])}catch(e){}};
+let curSec='top';
 
 /* ---------- realistic desk objects (shaded SVG) ---------- */
 const S={
@@ -576,7 +616,7 @@ const setMode=s=>{board.classList.toggle('settled',s);$('#settle').setAttribute(
 let userMode=null;
 $('#settle').onclick=()=>{userMode=true;setMode(true)};$('#wander').onclick=()=>{userMode=false;setMode(false)};
 /* scrolling down tidies the desk; back at the very top it scatters again (unless Settle was chosen) */
-addEventListener('scroll',()=>{const y=scrollY,on=board.classList.contains('settled');if(y>24&&!on)setMode(true);else if(y<6&&on&&userMode!==true)setMode(false)},{passive:true});
+addEventListener('scroll',()=>{const y=scrollY,on=board.classList.contains('settled');if(y>24&&!on){setMode(true);track('desk_mode',{mode:'settle',trigger:'scroll'})}else if(y<6&&on&&userMode!==true)setMode(false)},{passive:true});
 
 /* ---------- nav highlight ---------- */
 const links=[...document.querySelectorAll('#pill a[href^="#"]')];
@@ -625,14 +665,14 @@ const renderCases=rows=>{const list=rows.filter(r=>r.title);
   return `<div class="pc" role="button" tabindex="0" aria-label="${esc(p.title)}: click to flip"><div class="in"><div class="fr"><div class="cv">${scene(a,b)}${img?`<img class="amb" src="${esc(img)}" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><img class="main" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${p.type?`<span class="kind">${esc(p.type)}</span>`:''}<span class="flipme">FLIP ↻</span></div><div class="cap"><small>CASE ${String(i+1).padStart(2,'0')}</small><b>${esc(p.title)}</b></div></div><div class="bk"><div class="txt"><h4>${esc(p.title)}</h4><dl><dt>PROBLEM</dt><dd>${esc(p.problem)}</dd><dt>OUTCOME</dt><dd>${esc(p.outcome)}</dd></dl>${deck?`<a href="${esc(deck)}" target="_blank" rel="noopener">Open the deck ↗</a>`:''}</div><div class="ps">CASE<br>${String(i+1).padStart(2,'0')}</div></div></div></div>`}).join('');
  document.querySelectorAll('.pc').forEach(c=>{const t=()=>c.classList.toggle('flip');c.onclick=e=>{if(!e.target.closest('a'))t()};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}})};
 renderCases(SHEET_SNAPSHOT);
-fetch(SHEET_CSV_URL).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const rows=parseCSV(t);if(rows.some(r=>r.title))renderCases(rows)}).catch(()=>{});
+fetch(SHEET_CSV_URL).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const rows=parseCSV(t);if(rows.some(r=>r.title)){renderCases(rows);track('cases_loaded',{source:'sheet',count:rows.filter(r=>r.title).length})}}).catch(()=>track('cases_loaded',{source:'snapshot',count:SHEET_SNAPSHOT.length}));
 
 /* ---------- skills, awards ---------- */
 const skills=[["P&L Ownership","Commercial & Pricing Strategy","Program & Execution Mgmt","Stakeholder Leadership"],["Advanced Excel","SQL","Tableau","Generative AI","Data Analytics","Milestone Tracking"]];
 const tc=['#f0a02b','#9fd3c7','#f2b8a0','#c9d3e2','#f6d77a','#d8c4ea'];
 $('#bag1').innerHTML=skills[0].map((s,i)=>`<div class="tg" style="--c:${tc[i%6]}"><small>TAG 0${i+1}</small>${esc(s)}</div>`).join('');
 $('#bag2').innerHTML=skills[1].map((s,i)=>`<div class="tg" style="--c:${tc[(i+3)%6]}"><small>TAG 1${i+1}</small>${esc(s)}</div>`).join('');
-const st=[['Top 7%',"6,000+ teams · The Ken",'#e4572e','50%',-12],['Star Performer','TravClan','#0f9d8a','12px',8],['2nd Runner-up','Startup Weekend','#7b4ae2','50%',-6],['5th of 1,260+','Brand Storm, NMIMS','#e83f6f','12px',-10],['Extra Mile','Achiever award','#2274a5','50%',10],['Anuga 2025','5 stands, client-recognised','#d98e04','12px',-4],['Guinness Record','JW Marriott team','#2f9e44','50%',6],['12 of 240','Chaifeteria core team','#c8432f','12px',-8]];
+const st=[['Top 7%',"6,000+ teams · The Ken",'#7a2335','50%',-12],['Star Performer','TravClan','#1f5c4a','12px',8],['2nd Runner-up','Startup Weekend','#4a3b6b','50%',-6],['5th of 1,260+','Brand Storm, NMIMS','#b0707c','12px',-10],['Extra Mile','Achiever award','#1e3a5f','50%',10],['Anuga 2025','5 stands, client-recognised','#a8843a','12px',-4],['Guinness Record','JW Marriott team','#5f7f68','50%',6],['12 of 240','Chaifeteria core team','#9c4f32','12px',-8]];
 $('#stampgrid').innerHTML=st.map((s,i)=>`<button class="st${i<3?' on':''}" style="--c:${s[2]};--rad:${s[3]};--rot:${s[4]}deg" aria-label="Stamp: ${esc(s[0])}, ${esc(s[1])}"><span class="no">ENTRY ${String(i+1).padStart(2,'0')}</span><span class="ghost">${esc(s[0])}<small>${esc(s[1])}</small></span><span class="cta">TAP TO STAMP</span><div class="ink">${esc(s[0])}<small>${esc(s[1])}</small></div></button>`).join('');
 const stBtns=[...document.querySelectorAll('.st')];
 $('#stdots').innerHTML=stBtns.map(()=>'<i></i>').join('');
@@ -667,13 +707,57 @@ $('#visas').innerHTML=certs.map(c=>`<div class="visa"><div class="mono">CERTIFIC
  if(RM){pl.style.transform=`translate(${rw.clientWidth*.4}px,0)`;sh.style.transform=`translateX(${rw.clientWidth*.42}px)`}
  else{addEventListener('scroll',fly,{passive:true});addEventListener('resize',fly);fly()}}
 
+/* ---------- analytics: clicks, scroll, sections ---------- */
+{const T0=Date.now(),seen=new Set(),entered={};let maxPct=0;
+ const secs=[...document.querySelectorAll('header[id],section[id],footer[id]')];
+ const sio=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;
+  if(e.isIntersecting){curSec=id;entered[id]=Date.now();if(!seen.has(id)){seen.add(id);track('section_view',{page_section:id,order:seen.size})}}
+  else if(entered[id]){const sec=Math.round((Date.now()-entered[id])/1000);if(sec>=2)track('section_time',{page_section:id,seconds:sec});delete entered[id]}}),{threshold:.35});
+ secs.forEach(x=>sio.observe(x));
+ const marks=[10,25,50,75,90,100];
+ addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;const pct=Math.round(scrollY/h*100);
+  marks.forEach(m=>{if(pct>=m&&maxPct<m)track('scroll_depth',{percent:m})});maxPct=Math.max(maxPct,pct)},{passive:true});
+ let sent=false;const bye=()=>{if(sent)return;sent=true;track('page_exit',{seconds_on_page:Math.round((Date.now()-T0)/1000),max_scroll_pct:maxPct,sections_seen:[...seen].join(','),last_section:curSec,transport_type:'beacon'})};
+ addEventListener('pagehide',bye);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bye()});
+ const lbl=el=>(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,90);
+ document.addEventListener('click',e=>{const el=e.target.closest('a,button,[role=button],.st,.pc,.tk,.it');if(!el)return;
+  const href=el.getAttribute&&el.getAttribute('href')||'',sec=secOf(el),base={page_section:sec,label:lbl(el),element_id:el.id||''};
+  if(el.id==='book')return track('contact_click',{...base,method:'book_call',link_url:href});
+  if(/wa\.me/.test(href))return track('contact_click',{...base,method:'whatsapp'});
+  if(/^mailto:/.test(href))return track('contact_click',{...base,method:'email'});
+  if(/linkedin\.com/.test(href))return track('contact_click',{...base,method:'linkedin'});
+  if(/\.pdf$/i.test(href))return track('resume_download',{...base,file_name:href});
+  const pc=el.closest('.pc');if(pc){const t=(pc.getAttribute('aria-label')||'').replace(/: click to flip$/,'');
+   return el.tagName==='A'?track('case_deck_open',{...base,case_title:t,link_url:href}):track('case_study_flip',{...base,case_title:t,to_side:pc.classList.contains('flip')?'back':'front'})}
+  if(el.classList.contains('tk'))return track('impact_story_open',{...base,story:el.dataset.slug});
+  if(el.classList.contains('it'))return track('desk_object_click',{...base,object:el.dataset.id});
+  if(el.classList.contains('st'))return track('stamp_click',{...base,award:lbl(el).replace(/^Stamp: /,'')});
+  if(el.id==='stall')return track('stamp_all',base);
+  if(el.id==='wander'||el.id==='settle')return track('desk_mode',{...base,mode:el.id,trigger:'click'});
+  if(el.closest('#pill')||el.classList.contains('mono-b'))return track('nav_click',{...base,target:href});
+  if(el.closest('.ctas'))return track('hero_cta_click',{...base,link_url:href});
+  if(el.closest('.vcta'))return track('venture_cta_click',base);
+  if(href&&/^https?:/.test(href)&&!href.includes(location.hostname))return track('outbound_click',{...base,link_url:href});
+  track('ui_click',{...base,link_url:href})},true)}
+
 /* ---------- journal ---------- */
-const book=$('#book'),spreads=[...book.querySelectorAll('.spread')];let pg=0;
-const openBook=()=>book.classList.add('open');
-$('#cover').onclick=openBook;
-const go=d=>{openBook();pg=Math.max(0,Math.min(spreads.length-1,pg+d));spreads.forEach((s,i)=>s.classList.toggle('on',i===pg));$('#pgNum').textContent=`Page ${pg+1} of ${spreads.length}`;$('#pgPrev').disabled=pg===0;$('#pgNext').disabled=pg===spreads.length-1};
+const book=$('#book'),spreads=[...book.querySelectorAll('.spread')],bmq=matchMedia('(max-width:780px)');let pg=0;
+const total=()=>bmq.matches?spreads.length*2:spreads.length;
+const openBook=via=>{if(book.classList.contains('open'))return;book.classList.add('open');track('journal_open',{trigger:via||'click'})};
+const show=()=>{const n=total();pg=Math.max(0,Math.min(n-1,pg));const sp=bmq.matches?pg>>1:pg;spreads.forEach((x,i)=>x.classList.toggle('on',i===sp));
+ book.dataset.side=bmq.matches?String(pg&1):'';$('#pgNum').textContent=`Page ${pg+1} of ${n}`;$('#pgPrev').disabled=pg===0;$('#pgNext').disabled=pg===n-1};
+const go=d=>{openBook();pg+=d;show();track('journal_page',{page:pg+1})};
+bmq.addEventListener('change',()=>{pg=0;show();sizePin()});show();
+$('#cover').onclick=()=>openBook('click');
 $('#pgPrev').onclick=()=>go(-1);$('#pgNext').onclick=()=>go(1);
 book.tabIndex=-1;book.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
-const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){openBook();bio.disconnect()}}),{threshold:0,rootMargin:'0px 0px -12% 0px'});bio.observe(book);
+/* the journal holds still for 40% of a screen: the first scroll opens it, then the page moves on */
+const bpin=$('#bookpin'),stage=$('#bookstage');let stickTop=0;
+function sizePin(){if(RM){bpin.style.height='';stage.style.position='static';return}
+ const navh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh'))||74,h=stage.offsetHeight,avail=innerHeight-navh;
+ stickTop=h<avail?navh+(avail-h)/2:innerHeight-h-12;stage.style.top=stickTop+'px';bpin.style.height=(h+innerHeight*.4)+'px'}
+sizePin();addEventListener('resize',sizePin);
+addEventListener('scroll',()=>{if(!book.classList.contains('open')&&bpin.getBoundingClientRect().top<=stickTop+2)openBook('scroll')},{passive:true});
+if(RM){const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){openBook('view');bio.disconnect()}}),{threshold:.3});bio.observe(book)}
 }
 </script>
