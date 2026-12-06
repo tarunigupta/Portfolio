@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taruni Gupta · Beauty-Commerce Edit</title>
+<meta name="description" content="Taruni Gupta's portfolio, styled as a beauty e-commerce store: strategy, operations and 0→1 results for Founder's Office and Chief of Staff roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a confident beauty-commerce storefront where the products are results
+   IDEA   Taruni's portfolio as an online beauty store: bestsellers, brands, a luxe edit, a bag you check out
+   PICTURE a pink promo carousel with her photo, then product cards whose "price" is before → after
+   COLOUR white + hot pink lead, deep plum for bars, green for gains, black + gold for the luxe edit
+   TYPE   Inter throughout, Playfair italic only for the luxe edit */
+:root{--pink:#e5156e;--pink2:#ff3f8e;--plum:#4d0a2e;--ink:#1d1b20;--mut:#6c6876;--line:#ececf1;--bg:#f5f5f7;--green:#0a8a4a;--gold:#c9a96b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+img{display:block;max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+
+/* top strip + header */
+.ann{background:var(--plum);color:#fff;font-weight:600;font-size:14px;text-align:center;padding:9px 16px}
+.ann a{color:#ffd0e4;text-decoration:none;margin-left:6px;white-space:nowrap}
+header.hd{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(--line),0 4px 14px #0000000a}
+.hd .w{display:flex;align-items:center;gap:22px;height:66px}
+.logo{font:italic 900 30px/1 Inter,sans-serif;color:var(--pink);text-decoration:none;letter-spacing:-.04em}
+.logo span{color:var(--ink);font-style:normal;font-weight:700;font-size:12px;letter-spacing:.02em;margin-left:6px;vertical-align:4px}
+.nav{display:flex;gap:20px;font-weight:600;font-size:15px}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid #0000}
+.nav a:hover{color:var(--pink);border-color:var(--pink)}
+.search{flex:1;max-width:320px;margin-left:auto;display:flex;align-items:center;gap:8px;background:#f3f3f5;border-radius:8px;padding:0 12px;height:40px}
+.search input{border:0;background:none;outline:0;font:inherit;font-size:15px;width:100%}
+.hire{background:var(--pink);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:700;text-decoration:none;white-space:nowrap}
+.bagbtn{position:relative;background:none;border:0;width:44px;height:44px;display:grid;place-items:center}
+.bagbtn b{position:absolute;top:2px;right:0;min-width:19px;height:19px;border-radius:10px;background:var(--pink);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.bagbtn b.on{transform:scale(1)}
+.cats{border-top:1px solid var(--line);background:#fff}
+.cats .w{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;height:44px;align-items:center;font-size:14.5px;color:#4a4752}
+.cats a{text-decoration:none;white-space:nowrap;flex:none}
+.cats a:hover{color:var(--pink)}
+.cats .sale{background:var(--pink);color:#fff;border-radius:99px;padding:3px 12px;font-weight:700;font-size:12px;transform:skewX(-8deg)}
+
+/* hero carousel */
+.hero{padding:18px 0 6px}
+.car{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;gap:0}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-height:clamp(300px,34vw,420px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;color:#fff;position:relative;overflow:hidden}
+.s1{background:radial-gradient(120% 120% at 85% 20%,#ff5fa2 0,#e5156e 35%,#8a0b48 75%,#4d0a2e 100%)}
+.s2{background:radial-gradient(110% 120% at 80% 30%,#ffb3d1,#ff3f8e 40%,#c2105c)}
+.s3{background:linear-gradient(120deg,#2a1a12,#5a3420 55%,#a3683a)}
+.slide::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffffff24 0 2px,#0000 2.5px) 0 0/22px 22px;opacity:.6}
+.slide .tx{position:relative;padding:clamp(24px,4vw,56px)}
+.slide small{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.12em;background:#ffffff26;border:1px solid #ffffff4d;padding:4px 10px;border-radius:99px}
+.slide h1,.slide h2{font-size:clamp(30px,4.2vw,54px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 10px;font-weight:900;text-wrap:balance}
+.slide p{margin:0 0 20px;font-size:clamp(15px,1.4vw,18px);opacity:.92;max-width:30em}
+.shop{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--pink);font-weight:800;border-radius:99px;padding:12px 22px;text-decoration:none;box-shadow:0 8px 20px #0000002e}
+.s3 .shop{color:#5a3420}
+.slide .art{position:relative;height:100%;display:grid;place-items:center;padding:20px}
+.ph{width:min(300px,80%);aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:6px solid #fff;box-shadow:0 24px 50px #0000004d;transform:rotate(3deg)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.burst{position:absolute;top:14%;right:12%;width:110px;height:110px;border-radius:50%;background:#fff;color:var(--pink);display:grid;place-content:center;text-align:center;font-weight:900;line-height:1;transform:rotate(-10deg);box-shadow:0 10px 24px #0003}
+.burst b{font-size:30px}.burst span{font-size:11px;letter-spacing:.06em}
+.bigm{font:900 clamp(90px,13vw,170px)/1 Inter;letter-spacing:-.06em;color:#fff;text-shadow:0 12px 40px #0004}
+.box3{width:min(280px,80%);aspect-ratio:1;border-radius:20px;background:linear-gradient(145deg,#f6e3c1,#d8b07a);display:grid;place-items:center;box-shadow:0 24px 50px #0006;transform:rotate(-4deg)}
+.box3 svg{width:62%}
+.arw{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px #0003;display:grid;place-items:center;font-size:20px;z-index:2}
+.arw.l{left:12px}.arw.r{right:12px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.dots button{width:8px;height:8px;border-radius:99px;border:0;background:#cfcbd6;padding:0;transition:width .3s}
+.dots button.on{width:24px;background:var(--pink)}
+
+/* bubbles */
+.bub{display:flex;gap:clamp(14px,3vw,40px);justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:22px 4px 6px}
+.bub a{flex:none;text-decoration:none;display:grid;justify-items:center;gap:8px;font-weight:600;font-size:14px}
+.bub i{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#ffe1ee 55%,#ffc2dc);box-shadow:inset 0 0 0 3px #fff,0 6px 16px #e5156e2a;transition:transform .3s}
+.bub a:hover i{transform:translateY(-4px) rotate(-4deg)}
+.bub svg{width:36px;height:36px;color:var(--pink)}
+
+/* sections */
+.sec{padding:34px 0 10px}
+.ttl{text-align:center;margin:0 0 4px;font-size:clamp(24px,2.6vw,32px);font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.ttl em{font-style:normal;color:var(--pink)}
+.sub{text-align:center;color:var(--mut);margin:0 auto 22px;max-width:44em}
+.panel{background:#fff;border-radius:16px;padding:clamp(16px,2.4vw,28px);box-shadow:0 1px 0 var(--line)}
+
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}
+.pd{position:relative;background:#fff;border-radius:14px;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .25s,transform .25s}
+.pd:hover{box-shadow:0 14px 30px #1d1b2014;transform:translateY(-2px)}
+.tags{position:absolute;top:10px;left:12px;z-index:1;display:flex;gap:8px;font-size:11px;font-weight:800;letter-spacing:.06em}
+.tags .f{color:var(--pink)}.tags .b{color:var(--green)}
+.vis{aspect-ratio:1/.82;display:grid;place-items:center;text-align:center;position:relative;background:radial-gradient(circle at 50% 40%,#fff 0,#ffe7f1 60%,#ffd3e6);margin:8px;border-radius:10px}
+.vis .m{font-weight:900;font-size:clamp(46px,5vw,60px);letter-spacing:-.05em;color:var(--pink);line-height:1}
+.vis .u{font-size:12px;font-weight:700;color:#8b2a58;letter-spacing:.08em;margin-top:6px;text-align:center}
+.vis svg{position:absolute;right:12px;bottom:10px;width:30px;height:30px;color:#e5156e66}
+.pd .bd{padding:6px 14px 0;text-align:center;display:flex;flex-direction:column;gap:5px;flex:1}
+.pd h3{font-size:15px;font-weight:600;margin:0;line-height:1.35}
+.price{font-size:14px}
+.price s{color:#8d8996;margin-right:6px}.price b{font-weight:800;margin-right:6px}.price .off{color:var(--green);font-weight:700}
+.perk{color:var(--pink);font-size:13.5px;font-weight:500}
+.stars{font-size:13px;color:#3b3842}
+.stars i{font-style:normal;color:#f5a623;letter-spacing:1px}
+.var{border-top:1px solid var(--line);margin-top:8px;padding:10px 0;font-size:13px;color:var(--mut)}
+.add{position:absolute;left:0;right:0;bottom:0;display:flex}
+.add button{flex:1;border:0;padding:13px;font-weight:700;background:var(--pink);color:#fff}
+.add button.ghost{flex:none;width:52px;background:#fff0f6;color:var(--pink)}
+.add{transform:translateY(100%);transition:transform .25s}
+.pd:hover .add,.pd:focus-within .add{transform:none}
+.add button.in{background:var(--green)}
+@media(hover:none){.add{position:static;transform:none}}
+
+/* brands */
+.brands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.br{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 14px;text-align:center;display:grid;justify-items:center;gap:6px;transition:transform .25s,box-shadow .25s}
+.br:hover{transform:translateY(-3px);box-shadow:0 12px 26px #1d1b2012}
+.br .mk{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;letter-spacing:-.04em}
+.br b{font-size:15px}.br span{font-size:13px;color:var(--mut);line-height:1.35}
+.br .hl{font-size:12.5px;font-weight:700;color:var(--green);background:#e8f6ee;border-radius:99px;padding:2px 9px}
+@media(max-width:980px){.brands{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* luxe edit */
+.luxe{background:#0f0d0e;color:#efe7da;padding:44px 0 50px;margin-top:34px;background-image:radial-gradient(80% 60% at 80% 0,#3a2a18 0,#0000 70%)}
+.luxe .ttl{color:#fff}.luxe .ttl em{font:italic 700 1.1em "Playfair Display",serif;color:var(--gold);text-transform:none}
+.luxe .sub{color:#b9ad9a}
+.lx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.lc{border:1px solid #3a3128;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#1c1714,#120f0e);display:grid;grid-template-columns:150px minmax(0,1fr)}
+.lc .lv{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3b2c1d,#1a1410)}
+.lc .lv svg{width:70px}
+.lc .lb{padding:20px 22px}
+.lc small{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold)}
+.lc h3{font:italic 700 30px/1.1 "Playfair Display",serif;margin:6px 0 6px;color:#fff}
+.lc p{margin:0 0 12px;color:#cfc4b3}
+.lc dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:0;font-size:13.5px}
+.lc dt{color:#9c917f;font-size:11px;font-weight:700;letter-spacing:.1em}
+.lc dd{margin:0;color:#fff;font-weight:600}
+.lc dd.g{color:var(--gold);font-size:24px;font-weight:800}
+.lc .st{display:inline-block;margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:99px}
+@media(max-width:820px){.lx{grid-template-columns:1fr}.lc{grid-template-columns:100px minmax(0,1fr)}}
+
+/* listing (case studies) */
+.list{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:start}
+.filters{background:#fff;border-radius:14px;border:1px solid var(--line);position:sticky;top:130px}
+.filters h4{margin:0;padding:14px 16px;font-size:15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.filters label{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:14.5px;cursor:pointer}
+.filters input{accent-color:var(--pink);width:16px;height:16px}
+.filters select{margin:10px 16px 14px;width:calc(100% - 32px);padding:9px;border-radius:8px;border:1px solid var(--line);font:inherit}
+.cnt{font-size:13px;color:var(--mut);font-weight:500}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cv{position:relative;aspect-ratio:16/9;overflow:hidden;background:#f3e7ee;margin:8px;border-radius:10px}
+.cv img{position:absolute;inset:0;width:100%;height:100%}
+.cv .amb{object-fit:cover;transform:scale(1.35);filter:blur(24px) saturate(1.3) brightness(.92)}
+.cv .main{object-fit:contain}
+.cv .ph0{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;color:#e5156e55;font-size:40px}
+.cd{padding:4px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1;text-align:left}
+.cd .ty{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--pink)}
+.cd h3{font-size:15.5px;margin:0;line-height:1.3}
+.cd p{margin:0;font-size:13.5px;color:var(--mut)}
+.cd p b{color:var(--ink);font-weight:600}
+.cd .row{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.cd .row a,.cd .row button{flex:1;text-align:center;padding:10px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;border:0}
+.cd .row a{background:var(--pink);color:#fff}
+.cd .row button{flex:none;width:46px;background:#fff0f6;color:var(--pink)}
+.cd .row button.in{background:#e8f6ee;color:var(--green)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px}
+@media(max-width:860px){.list{grid-template-columns:1fr}.filters{position:static;display:flex;flex-wrap:wrap;align-items:center}.filters h4{border:0;width:100%;padding-bottom:4px}.filters label{padding:6px 10px}.filters select{width:auto;margin:6px 10px 12px}}
+
+/* ingredients, ratings, about */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.ing h3,.rat h3{margin:0 0 12px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid #ffc2dc;background:#fff5f9;color:#8b1d52;border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.chips span::before{content:"✓ ";color:var(--green)}
+.rat .sum{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.rat .sum b{font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.rat .sum i{font-style:normal;color:#f5a623;font-size:18px;letter-spacing:2px}
+.rat ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rat li{display:flex;gap:10px;align-items:baseline;font-size:14.5px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.rat li b{color:var(--pink);flex:none}
+.rat li span{color:var(--mut);font-size:13px;margin-left:auto;text-align:right}
+.about{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:center}
+.about img{border-radius:16px;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;width:100%}
+.about h3{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.how div{background:#fff5f9;border-radius:12px;padding:12px 14px;font-size:14px}
+.how b{display:block;color:var(--pink);font-size:12px;letter-spacing:.08em}
+@media(max-width:700px){.about{grid-template-columns:1fr}.about img{max-width:240px}.how{grid-template-columns:1fr}}
+
+/* footer */
+.ft{margin-top:40px;background:linear-gradient(120deg,#e5156e,#ff3f8e);color:#fff;padding:40px 0}
+.ft .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.ft h2{margin:0 0 6px;font-size:clamp(26px,3.2vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.ft p{margin:0;opacity:.92}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctas a{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px;border-radius:10px;font-weight:800;text-decoration:none;background:#fff;color:var(--pink)}
+.ctas a.wa{background:#1f9e5a;color:#fff}
+.ctas a.o{background:#ffffff1f;color:#fff;border:1.5px solid #ffffffa6}
+.base{background:var(--plum);color:#e9c9d8;font-size:13.5px;padding:14px 0}
+.base .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.base a{color:#fff}
+@media(max-width:760px){.ft .w{grid-template-columns:1fr}}
+
+/* bag drawer + toast */
+.drawer{position:fixed;inset:0;z-index:60}
+.drawer[hidden]{display:none}
+.drawer .bg{position:absolute;inset:0;background:#1d1b2080}
+.drawer aside{position:absolute;top:0;right:0;width:min(420px,100%);height:100%;background:#fff;display:flex;flex-direction:column;animation:sl .35s cubic-bezier(.3,.9,.3,1)}
+@keyframes sl{from{transform:translateX(100%)}}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer header h3{margin:0;font-size:18px}
+.x{border:0;background:#f3f3f5;width:40px;height:40px;border-radius:50%;font-size:20px}
+.items{flex:1;overflow:auto;padding:10px 20px}
+.it{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it i{width:54px;height:54px;border-radius:10px;background:#ffe7f1;display:grid;place-items:center;font-style:normal;font-weight:900;color:var(--pink);font-size:14px;text-align:center;line-height:1}
+.it b{font-size:14px;font-weight:600;display:block}.it span{font-size:12.5px;color:var(--mut)}
+.it button{border:0;background:none;color:var(--mut);font-size:13px;text-decoration:underline}
+.bagempty{text-align:center;color:var(--mut);padding:40px 10px}
+.co{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.co .tot{display:flex;justify-content:space-between;font-weight:700}
+.co .tot span{color:var(--green)}
+.co a{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px;border-radius:10px;font-weight:800;text-decoration:none;background:var(--pink);color:#fff}
+.co a.wa{background:#1f9e5a}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.3s;z-index:70;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* phones */
+.nav a,.logo{white-space:nowrap}
+@media(max-width:1180px){.logo span{display:none}.nav{gap:16px}}
+@media(max-width:1080px){.search{max-width:220px}}
+@media(max-width:980px){.nav{display:none}}
+@media(max-width:640px){
+.ann{font-size:12.5px}
+.hd .w{height:58px;gap:10px}
+.logo{font-size:26px}.logo span{display:none}
+.search{display:none}
+.hire{padding:9px 12px;font-size:14px}
+.slide{grid-template-columns:1fr;min-height:0}
+.slide .art{order:-1;padding:22px 20px 0;height:auto}
+.ph{width:150px}.burst{width:84px;height:84px;top:12px;right:8%}.burst b{font-size:22px}
+.bigm{font-size:96px}.box3{width:150px}
+.slide .tx{padding:16px 22px 26px}
+.arw{display:none}
+.bub i{width:68px;height:68px}.bub svg{width:28px;height:28px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vis .m{font-size:38px}
+.pd h3{font-size:14px}
+.price,.perk,.stars{font-size:12.5px}
+.add button{padding:11px;font-size:13.5px}.add button.ghost{width:42px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ann">Now open to Founder&rsquo;s Office &amp; Chief of Staff roles <a href="#contact" data-ev="announcement">Book a 15-min chat →</a></div>
+<header class="hd">
+ <div class="w">
+  <a class="logo" href="#top">taruni.<span>THE BEAUTY-COMMERCE EDIT</span></a>
+  <nav class="nav" aria-label="Main"><a href="#bestsellers">Bestsellers</a><a href="#brands">Brands</a><a href="#luxe">Luxe edit</a><a href="#cases">Case studies</a><a href="#about">About</a></nav>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6c6876" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search skills, results, case studies" aria-label="Search the portfolio"></label>
+  <a class="hire" href="#contact">Hire Taruni</a>
+  <button class="bagbtn" id="bagbtn" aria-label="Open your shortlist"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagn">0</b></button>
+ </div>
+ <div class="cats"><div class="w">
+  <a href="#bestsellers">Strategy</a><a href="#bestsellers">Operations</a><a href="#bestsellers">P&amp;L ownership</a><a href="#cases">GTM</a><a href="#bestsellers">B2B sales</a><a href="#bestsellers">Program management</a><a href="#ingredients">Analytics</a><a href="#luxe">D2C ventures</a><a href="#brands">Travel &amp; hospitality</a><a class="sale" href="#contact">HIRING SALE</a>
+ </div></div>
+</header>
+
+<main id="top">
+<section class="hero w" aria-label="Featured">
+ <div class="car">
+  <div class="slides" id="slides">
+   <div class="slide s1"><div class="tx"><small>NEW ARRIVAL · PGP &rsquo;27</small><h1>Taruni Gupta, the Founder&rsquo;s Office edit</h1><p>5+ years of strategy and operations across Europe and Asia. Built a ₹20L/month P&amp;L from zero. Ships on time, every time.</p><a class="shop" href="#bestsellers">Shop the results →</a></div><div class="art"><div class="ph"><img src="../taruni.jpg" alt="Taruni Gupta"></div><div class="burst"><b>5+</b><span>YEARS</span></div></div></div>
+   <div class="slide s2"><div class="tx"><small>HOT PICK</small><h2>Bookings up 10× in just 6 months</h2><p>Repriced the Singapore desk at TravClan, signed exclusive inventory and cut cost per booking by $20.</p><a class="shop" href="#bestsellers">See the bestseller →</a></div><div class="art"><div class="bigm">10×</div></div></div>
+   <div class="slide s3"><div class="tx"><small>JUST LAUNCHED · LUXE</small><h2>Just A Date: the gifting box, reimagined</h2><p>Her second venture: filled dates as the indulgent alternative to chocolate and mithai. After Saadgi did ₹3L in month one.</p><a class="shop" href="#luxe">Explore the luxe edit →</a></div><div class="art"><div class="box3"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="17.5" rx="7" ry="11" fill="#7a3f18" transform="rotate(28 16 17.5)"/><ellipse cx="14.4" cy="14" rx="2" ry="6" fill="#a35a2a" opacity=".55" transform="rotate(28 14.4 14)"/><path d="M11.2 10.8c3 4.8 6.6 9.4 9.4 14" stroke="#f3d29a" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M21.5 5.5c.6 2.2-.6 3.4-2.8 4" stroke="#3d6b3a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div></div></div>
+  </div>
+  <button class="arw l" id="prev" aria-label="Previous banner">‹</button><button class="arw r" id="next" aria-label="Next banner">›</button>
+ </div>
+ <div class="dots" id="dots"></div>
+ <nav class="bub" aria-label="Shop by section">
+  <a href="#bestsellers"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></i>Bestsellers</a>
+  <a href="#brands"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg></i>Brands</a>
+  <a href="#luxe"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/></svg></i>Luxe edit</a>
+  <a href="#cases"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i>Case studies</a>
+  <a href="#ingredients"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></i>Ingredients</a>
+  <a href="#ratings"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></i>Awards</a>
+  <a href="#about"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>About</a>
+ </nav>
+</section>
+
+<section class="sec w" id="bestsellers">
+ <h2 class="ttl">Bestsellers: <em>impact at work</em></h2>
+ <p class="sub">Each result is a product: the struck-through number is where it started, the bold one is where it landed. Add any to your bag to build a shortlist.</p>
+ <div class="grid" id="prods"></div>
+</section>
+
+<section class="sec w" id="brands">
+ <h2 class="ttl">Shop by <em>brand</em></h2>
+ <p class="sub">Where the experience was made, newest first.</p>
+ <div class="brands" id="brandgrid"></div>
+</section>
+
+<section class="luxe" id="luxe"><div class="w">
+ <h2 class="ttl">The <em>Luxe</em> edit: ventures</h2>
+ <p class="sub">Built from scratch on the Masters&rsquo; Union venture-building track. Real products, real customers, her own P&amp;L.</p>
+ <div class="lx">
+  <article class="lc"><div class="lv"><svg viewBox="0 0 32 32"><path d="M16 3.5c3.2 4 3 6.6 0 8.6-3-2-3.2-4.6 0-8.6z" fill="#f6c25b"/><path d="M16 6.5c1.4 2 1.3 3.4 0 4.4-1.3-1-1.4-2.4 0-4.4z" fill="#fff3cf"/><path d="M16 12v2.2" stroke="#e7d9c2" stroke-width="1.2"/><rect x="10.5" y="14" width="11" height="14" rx="2.2" fill="#fbe9d0"/><path d="M10.5 18.5h11" stroke="#e8cfae" stroke-width="1.4"/></svg></div>
+   <div class="lb"><small>VENTURE 01 · SHIPPED</small><h3>Saadgi</h3><p>Candles, tumblers and lifestyle d&eacute;cor, curated and drop-shipped to your door.</p>
+   <dl><div><dt>FIRST MONTH</dt><dd class="g">₹3L</dd></div><div><dt>MODEL</dt><dd>D2C drop-shipping, zero inventory</dd></div><div><dt>CATEGORY</dt><dd>Lifestyle &amp; home d&eacute;cor</dd></div><div><dt>HER ROLE</dt><dd>Range selection &amp; go-to-market</dd></div></dl>
+   <span class="st" style="background:#3b2a12;color:var(--gold)">DELIVERED</span></div></article>
+  <article class="lc"><div class="lv"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="17.5" rx="7" ry="11" fill="#7a3f18" transform="rotate(28 16 17.5)"/><ellipse cx="14.4" cy="14" rx="2" ry="6" fill="#a35a2a" opacity=".55" transform="rotate(28 14.4 14)"/><path d="M11.2 10.8c3 4.8 6.6 9.4 9.4 14" stroke="#f3d29a" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M21.5 5.5c.6 2.2-.6 3.4-2.8 4" stroke="#3d6b3a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+   <div class="lb"><small>VENTURE 02 · BUILDING NOW</small><h3>Just A Date</h3><p>Filled date snacks made to be gifted: the indulgent alternative to chocolate and mithai boxes.</p>
+   <dl><div><dt>PRODUCT</dt><dd>Filled dates</dd></div><div><dt>CATEGORY</dt><dd>Gifting</dd></div><div><dt>REPLACES</dt><dd>Chocolate &amp; mithai</dd></div><div><dt>STAGE</dt><dd>In development</dd></div></dl>
+   <span class="st" style="background:#12312a;color:#7fe0bf">IN TRANSIT</span></div></article>
+ </div>
+</div></section>
+
+<section class="sec w" id="cases">
+ <h2 class="ttl">All <em>case studies</em> <span class="cnt" id="ccount"></span></h2>
+ <p class="sub">GTM, category and market strategy work. Filter by type, open any deck in full.</p>
+ <div class="list">
+  <aside class="filters" aria-label="Filter case studies"><h4>Filter <button id="clr" style="border:0;background:none;color:var(--pink);font-weight:700;font-size:13px">Clear</button></h4><div id="types"></div><select id="sort" aria-label="Sort case studies"><option value="new">Sort: Newest first</option><option value="old">Sort: Oldest first</option><option value="az">Sort: A to Z</option></select></aside>
+  <div class="cgrid" id="cgrid"></div>
+ </div>
+</section>
+
+<section class="sec w" id="ingredients">
+ <div class="two">
+  <div class="panel ing"><h3>Key ingredients</h3><div class="chips" id="chips"></div></div>
+  <div class="panel rat" id="ratings"><h3>Ratings &amp; awards</h3><div class="sum"><b>8</b><div><i>★★★★★</i><div style="color:var(--mut);font-size:13px">awards and recognitions</div></div></div><ul id="awards"></ul></div>
+ </div>
+</section>
+
+<section class="sec w" id="about">
+ <h2 class="ttl">About <em>the product</em></h2>
+ <div class="panel about">
+  <img src="../taruni.jpg" alt="Taruni Gupta">
+  <div><h3>Hi, I&rsquo;m Taruni.</h3>
+   <p>I started in hotel kitchens and front desks, learned operations on a McDonald&rsquo;s floor, ran the Singapore desk at a travel-tech startup, and sold exhibition stands across Europe and Asia. Now at Masters&rsquo; Union, I&rsquo;m building D2C ventures on the side.</p>
+   <p>The thread through all of it: take something messy, find the route, and make sure it lands on time. That&rsquo;s the job description of a Founder&rsquo;s Office.</p>
+   <div class="how"><div><b>HOW TO USE</b>Hand over a messy, cross-functional problem.</div><div><b>WORKS BEST WITH</b>Founders who want speed and a clean P&amp;L.</div><div><b>RESULTS IN</b>Weeks, with a tracker you can read.</div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer id="contact">
+ <div class="ft"><div class="w">
+  <div><h2>Ready to check out?</h2><p>Hiring for a Founder&rsquo;s Office or Chief of Staff role? Book 15 minutes or say hi on WhatsApp.</p></div>
+  <div class="ctas">
+   <a id="book" href="https://calendar.app.google/ytcNLVYzUjACzuq19" target="_blank" rel="noopener">Book a 15-min call</a>
+   <a class="wa" href="https://wa.me/917568622205?text=Hi%20Taruni%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20chat." target="_blank" rel="noopener">WhatsApp</a>
+   <a class="o" href="mailto:taruni.gupta2027@mastersunion.org">Email</a>
+   <a class="o" href="https://www.linkedin.com/in/taruni-gupta/" target="_blank" rel="noopener">LinkedIn ↗</a>
+   <a class="o" href="../Taruni_Gupta_CV.pdf" style="grid-column:1/-1">Download resume ↓</a>
+  </div>
+ </div></div>
+ <div class="base"><div class="w"><span>taruni.gupta2027@mastersunion.org · WhatsApp +91 75686 22205</span><span>An independent portfolio by Taruni Gupta, styled after beauty e-commerce. <a href="../">See the main portfolio →</a></span></div></div>
+</footer>
+
+<div class="drawer" id="drawer" hidden><div class="bg" data-close></div><aside role="dialog" aria-modal="true" aria-labelledby="bagt">
+ <header><h3 id="bagt">Your shortlist</h3><button class="x" data-close aria-label="Close">×</button></header>
+ <div class="items" id="items"></div>
+ <div class="co"><div class="tot">Items in bag <span id="tot">0</span></div>
+  <a id="checkout" href="https://calendar.app.google/ytcNLVYzUjACzuq19" target="_blank" rel="noopener">Checkout: book a 15-min call</a>
+  <a class="wa" id="sendwa" href="#" target="_blank" rel="noopener">Send this shortlist on WhatsApp</a></div>
+</aside></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+
+/* ---------- analytics (GA4): paste your Measurement ID to switch on ---------- */
+const GA_ID='';
+if(/^G-[A-Z0-9]+$/.test(GA_ID)){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(g);
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID,{page_variant:'beauty-commerce'})}
+const track=(n,p={})=>{try{p=Object.assign({page_variant:'beauty-commerce'},p);if(window.gtag)gtag('event',n,p);if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))(window.__ga=window.__ga||[]).push([n,p])}catch(e){}};
+
+/* ---------- data ---------- */
+const PRODUCTS=[
+ {id:'sin',tag:['FEATURED','BESTSELLER'],m:'10×',u:'BOOKINGS · SINGAPORE',name:'Scaled Singapore bookings 10× in six months',was:'1×',now:'10×',off:'900% up',perk:'Comes with a ₹20L/month P&L, built 0→1',by:'TravClan',yr:'2022–23',ic:'<path d="M2 21h20"/><path d="M6.4 17.4 3.5 17 2 13.6l1.2-.6a2 2 0 0 1 1.8 0l.6.3a2 2 0 0 0 1.8 0L9 12 6 6.3l1-.5a2 2 0 0 1 2 .2l4 3a2 2 0 0 0 2.1.2l4.2-2a2.4 2.4 0 0 1 1.7-.2l.6.2a1.4 1.4 0 0 1 .8 2l-.4.7a2.4 2.4 0 0 1-1 1L7.6 17.2a2 2 0 0 1-1.2.2z"/>'},
+ {id:'eur',tag:['BESTSELLER'],m:'€350K',u:'REVENUE CLOSED',name:'Closed €350K across 12 exhibition projects',was:'€0',now:'€350K',off:'12 projects',perk:'Proposals out within 24 hours',by:'Fountainhead',yr:'2023–26',ic:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4.2 4.2 0 1 0 0 6.8"/><path d="M7 10.8h6.5M7 13.4h6.5"/>'},
+ {id:'ontime',tag:['FEATURED'],m:'93%',u:'ON-TIME DELIVERY',name:'Delivered 40+ international exhibitions on time',was:'40+',now:'93% on time',off:'91% CSAT',perk:'Plus 19% repeat business',by:'Fountainhead',yr:'2023–26',ic:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.2 2 2 4-4"/>'},
+ {id:'esc',tag:['BESTSELLER'],m:'−20%',u:'ESCALATIONS',name:'Cut customer escalations by redesigning itineraries',was:'5–6 in 10',now:'−20%',off:'250+ bookings/mo',perk:'Direct SGD/USD settlements set up',by:'TravClan',yr:'2022–23',ic:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.8" y="14" width="4.4" height="6.5" rx="1.6"/><rect x="16.8" y="14" width="4.4" height="6.5" rx="1.6"/>'},
+ {id:'attr',tag:['FEATURED'],m:'−50%',u:'CREW ATTRITION',name:"Halved crew attrition at McDonald's",was:'100%',now:'50%',off:'50% off attrition',perk:'Four crew members promoted',by:"McDonald's",yr:'2018–19',ic:'<circle cx="9" cy="8" r="3.4"/><path d="M2.6 20a6.4 6.4 0 0 1 12.8 0"/><path d="M15.8 4.7a3.4 3.4 0 0 1 0 6.6"/>'},
+ {id:'saadgi',tag:['NEW'],m:'₹3L',u:'MONTH-ONE REVENUE',name:'Launched Saadgi, a D2C lifestyle store',was:'₹0',now:'₹3L',off:'in month 1',perk:'Zero-inventory drop-shipping',by:"Masters' Union",yr:'2026',ic:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'}];
+const BRANDS=[["Masters' Union","PGP, Technology & Business Mgmt","2026–now","Startup Weekend 2nd",'#e5156e'],["Fountainhead","Project Coordinator","2023–26","€350K closed",'#7b2d8b'],["TravClan","Ops Associate","2022–23","10× bookings",'#1f6fb2'],["McDonald's","Assistant Manager","2018–19","−50% attrition",'#c8432f'],["JW Marriott","Industrial Trainee","2016–17","Guinness record team",'#8a6d3b']];
+const SKILLS=["P&L ownership","Commercial & pricing strategy","Program & execution mgmt","Stakeholder leadership","GTM planning","B2B consultative sales","Advanced Excel","SQL","Tableau","Generative AI","Data analytics","Milestone tracking"];
+const AWARDS=[["Top 7%","6,000+ teams","The Ken"],["Star Performer","","TravClan"],["2nd Runner-up","","Startup Weekend"],["5th of 1,260+","","Brand Storm, NMIMS"],["Extra Mile","Achiever award",""],["Anuga 2025","5 stands, client-recognised",""],["Guinness World Record","Team member","JW Marriott"],["12 of 240","Core team","Chaifeteria"]];
+
+/* ---------- products ---------- */
+$('#prods').innerHTML=PRODUCTS.map(p=>`<article class="pd" data-id="${p.id}"><div class="tags">${p.tag.map(t=>`<span class="${t==='BESTSELLER'?'b':'f'}">${t}</span>`).join('')}</div>
+ <div class="vis"><div><div class="m">${esc(p.m)}</div><div class="u">${esc(p.u)}</div></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p.ic}</svg></div>
+ <div class="bd"><h3>${esc(p.name)}</h3><div class="price"><s>${esc(p.was)}</s><b>${esc(p.now)}</b><span class="off">${esc(p.off)}</span></div><div class="perk">${esc(p.perk)}</div><div class="stars"><i>★★★★★</i> ${esc(p.by)}</div><div class="var">${esc(p.yr)}</div></div>
+ <div class="add"><button class="ghost" data-more="${p.id}" aria-label="Details">♡</button><button data-add="${p.id}">Add to Bag</button></div></article>`).join('');
+$('#brandgrid').innerHTML=BRANDS.map(b=>`<div class="br"><div class="mk" style="background:${b[4]}">${esc(b[0].replace(/[^A-Za-z ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2))}</div><b>${esc(b[0])}</b><span>${esc(b[1])}<br>${esc(b[2])}</span><span class="hl">${esc(b[3])}</span></div>`).join('');
+$('#chips').innerHTML=SKILLS.map(s=>`<span>${esc(s)}</span>`).join('');
+$('#awards').innerHTML=AWARDS.map(a=>`<li><b>★ ${esc(a[0])}</b>${esc(a[1])}<span>${esc(a[2])}</span></li>`).join('');
+
+/* ---------- carousel ---------- */
+const sl=$('#slides'),n=sl.children.length;let cur=0,timer;
+$('#dots').innerHTML=[...Array(n)].map((_,i)=>`<button aria-label="Banner ${i+1}"></button>`).join('');
+const dots=[...$('#dots').children];
+const goTo=i=>{cur=(i+n)%n;sl.scrollTo({left:cur*sl.clientWidth,behavior:'smooth'})};
+sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);dots.forEach((d,k)=>d.classList.toggle('on',k===i));cur=i},{passive:true});
+dots.forEach((d,i)=>d.onclick=()=>{goTo(i);track('banner_dot',{banner:i+1})});
+$('#prev').onclick=()=>goTo(cur-1);$('#next').onclick=()=>goTo(cur+1);
+dots[0].classList.add('on');
+const auto=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>goTo(cur+1),5500)};
+sl.addEventListener('pointerenter',()=>clearInterval(timer));sl.addEventListener('pointerleave',auto);auto();
+
+/* ---------- case studies from the Google Sheet ---------- */
+const SHEET_ID='18FfRsEYyo1Ua9a5czdzM9bKGT53PIMa8l08kGANiPSk';
+const SHEET_CSV_URL=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=0&headers=1`;
+const SNAP=[
+ {title:'goSTOPS GTM',problem:'Structural occupancy gap during July–September',outcome:'Created four segments to drive off-season demand',type:'',drivelink:'https://drive.google.com/file/d/1Ylfz2sGTM_NvUHlKbyljt0Cj5s89Bika/view?usp=sharing',coverimage:'https://gostops.com/blog/wp-content/uploads/2020/07/hand-with-gostop-log.png'},
+ {title:'Jet Airways',problem:"Poor discipline and overexpansion triggered Jet Airways' collapse",outcome:'Designed a disciplined, certainty-first relaunch strategy',type:'',drivelink:'https://drive.google.com/file/d/1xGuRoA0aTbH69zZZFNU9JsUQNmuYJoJ_/view?usp=sharing',coverimage:'https://drive.google.com/file/d/1GZlI4Vej1Fw4Pox2s-ox1tMEP1tXC5TY/view?usp=sharing'},
+ {title:'WOW! Momo | International Rice Meals Category Launch',problem:'Identifying a differentiated FMCG growth opportunity beyond momos',outcome:'Developed a six-concept Asian rice meal category expansion strategy',type:'',drivelink:'https://docs.google.com/presentation/d/14kNbXXX1WILfK6Ofd6Afbp6d02NoKbBo/edit?usp=sharing',coverimage:'https://drive.google.com/file/d/1rtq44gFc1PsdPxWScJBqTQQRa4mxWfUT/view?usp=sharing'},
+ {title:'Agri-Tech & AI: Future Value Pools',problem:'Traditional inputs face low margins and wastage',outcome:'Identified AI precision agriculture as emerging value pool',type:'',drivelink:'https://docs.google.com/presentation/d/1PVTo04BYQbBZnnnMRa765NWNoYUIZ-rH/edit?usp=sharing',coverimage:'https://drive.google.com/file/d/1IYKf0wt0aZSMYlgZHFzv2X0vlEjdHL7m/view?usp=sharing'},
+ {title:'Gig Worker Pain Points Across Delivery Platforms',problem:'Riders lose time, money, and support',outcome:'Built data-backed recommendations to improve rider experience',type:'',drivelink:'https://drive.google.com/file/d/1qlT06x_Mg9J7RNpWzjqgi0M3umKSrPgW/view?usp=sharing',coverimage:'https://drive.google.com/file/d/1ApXryglWCLcZnW6DHgD8sL1mXD7jAB78/view?usp=sharing'},
+ {title:'Black Diamond | Premium Makhana GTM Strategy',problem:'Healthy food options compromise taste, convenience, and trust',outcome:'Developed research-backed GTM strategy for three-city launch',type:'',drivelink:'https://drive.google.com/file/d/1IU6iBF2o0A7VVZ8kWLUDMDQE-unQ3hYf/view?usp=sharing',coverimage:'https://drive.google.com/file/d/1OHl7wAjhoEsF4mScWGfSeiNWqb15XPpM/view?usp=sharing'}];
+const parseCSV=t=>{const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}
+ if(f||r.length){r.push(f);rows.push(r)}
+ const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase().replace(/\s+/g,''));
+ return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||'').trim()])))};
+const driveImg=u=>{const m=(u||'').match(/drive\.google\.com\/file\/d\/([\w-]+)/);return m?`https://lh3.googleusercontent.com/d/${m[1]}=w900`:safeUrl(u)};
+/* the sheet's Type column wins; if empty, a type is inferred from the title */
+const typeOf=r=>r.type||(/gtm/i.test(r.title)?'GTM strategy':/launch|category/i.test(r.title)?'Category launch':/pain points|research/i.test(r.title)?'Consumer research':/value pools|ai/i.test(r.title)?'Market strategy':'Turnaround strategy');
+let CASES=[],sel=new Set(),sortBy='new';
+const renderCases=()=>{let list=CASES.map((r,i)=>({...r,i,t:typeOf(r)}));
+ if(sel.size)list=list.filter(r=>sel.has(r.t));
+ const q=($('#q').value||'').toLowerCase().trim();if(q)list=list.filter(r=>(r.title+' '+r.problem+' '+r.outcome+' '+r.t).toLowerCase().includes(q));
+ list.sort(sortBy==='az'?(a,b)=>a.title.localeCompare(b.title):sortBy==='old'?(a,b)=>a.i-b.i:(a,b)=>b.i-a.i);
+ $('#ccount').textContent=`(${list.length})`;
+ $('#cgrid').innerHTML=list.length?list.map(r=>{const img=driveImg(r.coverimage),deck=safeUrl(r.drivelink),k='case:'+r.title;
+  return `<article class="pd"><div class="cv"><span class="ph0">${esc(r.title.slice(0,1))}</span>${img?`<img class="amb" src="${esc(img)}" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><img class="main" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>
+  <div class="cd"><span class="ty">${esc(r.t.toUpperCase())}</span><h3>${esc(r.title)}</h3><p><b>Problem:</b> ${esc(r.problem)}</p><p><b>Outcome:</b> ${esc(r.outcome)}</p>
+  <div class="row">${deck?`<a href="${esc(deck)}" target="_blank" rel="noopener" data-case="${esc(r.title)}">View deck ↗</a>`:''}<button data-add="${esc(k)}" aria-label="Add ${esc(r.title)} to bag" class="${bag.has(k)?'in':''}">${bag.has(k)?'✓':'+'}</button></div></div></article>`}).join(''):'<p class="empty">No case studies match. Try clearing the filters.</p>'};
+const renderTypes=()=>{const ts=[...new Set(CASES.map(typeOf))];$('#types').innerHTML=ts.map(t=>`<label><input type="checkbox" value="${esc(t)}" ${sel.has(t)?'checked':''}> ${esc(t)} <span class="cnt">(${CASES.filter(r=>typeOf(r)===t).length})</span></label>`).join('');
+ $$('#types input').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.value):sel.delete(c.value);renderCases();track('case_filter',{type:c.value,on:c.checked})})};
+const loadCases=(rows,src)=>{CASES=rows.filter(r=>r.title);renderTypes();renderCases();track('cases_loaded',{source:src,count:CASES.length})};
+$('#sort').onchange=e=>{sortBy=e.target.value;renderCases();track('case_sort',{sort:sortBy})};
+$('#clr').onclick=()=>{sel.clear();$('#q').value='';renderTypes();renderCases()};
+
+/* ---------- search: filters products + case studies ---------- */
+let qt;$('#q').addEventListener('input',()=>{const q=$('#q').value.toLowerCase().trim();
+ $$('.pd[data-id]').forEach(el=>el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none');renderCases();
+ clearTimeout(qt);qt=setTimeout(()=>q&&track('search',{search_term:q}),900)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('bestsellers').scrollIntoView()}});
+
+/* ---------- bag (shortlist) ---------- */
+let bag=new Map();try{(JSON.parse(localStorage.getItem('tg_bag')||'[]')).forEach(([k,v])=>bag.set(k,v))}catch(e){}
+const save=()=>{try{localStorage.setItem('tg_bag',JSON.stringify([...bag]))}catch(e){}};
+const label=k=>{if(k.startsWith('case:'))return{t:k.slice(5),s:'Case study',m:'CASE'};const p=PRODUCTS.find(x=>x.id===k);return p?{t:p.name,s:p.by+' · '+p.yr,m:p.m}:{t:k,s:'',m:'•'}};
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1800)};
+const syncBag=()=>{const c=bag.size;$('#bagn').textContent=c;$('#bagn').classList.toggle('on',c>0);$('#tot').textContent=c;
+ $('#items').innerHTML=c?[...bag.keys()].map(k=>{const l=label(k);return `<div class="it"><i>${esc(l.m)}</i><div><b>${esc(l.t)}</b><span>${esc(l.s)}</span></div><button data-rm="${esc(k)}">Remove</button></div>`}).join(''):'<p class="bagempty">Your bag is empty. Add a result or a case study to build a shortlist.</p>';
+ $$('[data-add]').forEach(b=>{const on=bag.has(b.dataset.add);b.classList.toggle('in',on);if(b.closest('.add'))b.textContent=on?'Added ✓':'Add to Bag';else b.textContent=on?'✓':'+'});
+ const txt='Hi Taruni, from your portfolio I shortlisted: '+[...bag.keys()].map(k=>label(k).t).join('; ')+'. Can we talk?';
+ $('#sendwa').href='https://wa.me/917568622205?text='+encodeURIComponent(c?txt:'Hi Taruni, I saw your portfolio and would love to chat.')};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;if(bag.has(k)){bag.delete(k);toast('Removed from bag')}else{bag.set(k,1);toast('Added to bag');track('add_to_bag',{item:k})}save();syncBag();return}
+ const r=e.target.closest('[data-rm]');if(r){bag.delete(r.dataset.rm);save();syncBag();track('remove_from_bag',{item:r.dataset.rm})}
+ const m=e.target.closest('[data-more]');if(m){const p=PRODUCTS.find(x=>x.id===m.dataset.more);if(p&&!bag.has(p.id)){bag.set(p.id,1);save();syncBag();toast('Saved to your shortlist')}track('wishlist',{item:m.dataset.more})}});
+const openBag=()=>{$('#drawer').hidden=false;document.body.style.overflow='hidden';$('#drawer .x').focus();track('view_bag',{items:bag.size})};
+const closeBag=()=>{$('#drawer').hidden=true;document.body.style.overflow='';$('#bagbtn').focus()};
+$('#bagbtn').onclick=openBag;$$('[data-close]').forEach(x=>x.onclick=closeBag);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drawer').hidden)closeBag()});
+$('#checkout').onclick=()=>track('begin_checkout',{items:bag.size,method:'book_call'});
+$('#sendwa').onclick=()=>track('begin_checkout',{items:bag.size,method:'whatsapp'});
+
+syncBag();loadCases(SNAP,'snapshot');
+fetch(SHEET_CSV_URL).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const rows=parseCSV(t);if(rows.some(r=>r.title)){loadCases(rows,'sheet');syncBag()}}).catch(()=>{});
+
+/* ---------- analytics: clicks, sections, scroll ---------- */
+document.addEventListener('click',e=>{const el=e.target.closest('a,button');if(!el||el.dataset.add||el.dataset.rm)return;const h=el.getAttribute('href')||'',sec=(el.closest('section[id],footer[id],header')||{}).id||'header',lb=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,80);
+ if(el.id==='book')return track('contact_click',{method:'book_call',page_section:sec});
+ if(/wa\.me/.test(h)&&el.id!=='sendwa')return track('contact_click',{method:'whatsapp',page_section:sec});
+ if(/^mailto:/.test(h))return track('contact_click',{method:'email',page_section:sec});
+ if(/linkedin/.test(h))return track('contact_click',{method:'linkedin',page_section:sec});
+ if(/\.pdf$/i.test(h))return track('resume_download',{page_section:sec});
+ if(el.dataset.case)return track('case_deck_open',{case_title:el.dataset.case});
+ track('ui_click',{label:lb,link_url:h,page_section:sec})},true);
+const seen=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen.has(e.target.id)){seen.add(e.target.id);track('section_view',{page_section:e.target.id,order:seen.size})}}),{threshold:.3});
+$$('section[id],footer[id]').forEach(s=>io.observe(s));
+let maxP=0;addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;const p=Math.round(scrollY/h*100);[25,50,75,100].forEach(m=>{if(p>=m&&maxP<m)track('scroll_depth',{percent:m})});maxP=Math.max(maxP,p)},{passive:true});
+}
+</script>
+</body>
+</html>
