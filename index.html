@@ -4,7 +4,7 @@
 <title>Taruni Gupta Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Caveat:wght@500;700&family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Caveat:wght@500;700&family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: Taruni's portfolio, read by hiring managers for strategy & ops roles
    IDEA a traveller's desk you play with, then the career as an itinerary: boarding passes, departures board, postcards, tags, stamps, a journal
@@ -477,6 +477,66 @@ button.it:hover .tip{opacity:1}
 .sky+.sec,.runway+.sec{padding-top:clamp(14px,2vw,26px)}
 .sec:has(+.sky),.sec:has(+.runway){padding-bottom:clamp(14px,2vw,26px)}
 .runway{height:clamp(130px,14vw,170px)}
+.jr{background:#f3efe6}
+.pport{position:relative;perspective:2400px;max-width:1080px;margin:0 auto;background:#1b2a4a;border-radius:18px;padding:14px;box-shadow:0 30px 60px #18233b40;background-image:radial-gradient(#ffffff0a 1px,#0000 1.4px);background-size:5px 5px;transition:transform .85s cubic-bezier(.6,.05,.2,1)}
+.pp-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:10px;overflow:hidden}
+.pp-spread::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;margin-left:-23px;pointer-events:none;background:linear-gradient(90deg,#0000,#00000016 40%,#00000030 50%,#00000016 60%,#0000)}
+.pp-pg{position:relative;padding:clamp(22px,3vw,38px) clamp(22px,3vw,38px) 92px;min-height:560px;overflow:hidden;font-size:15.5px;line-height:1.6;color:var(--ink);
+ background-color:#f5f1e6;background-image:repeating-radial-gradient(circle at 18% 115%,#0000 0 9px,#2f7d7a14 9px 10px),repeating-radial-gradient(circle at 105% -10%,#0000 0 11px,#c8432f10 11px 12px),linear-gradient(160deg,#f7f3ea,#eee7d6)}
+.pp-pg.r{padding-bottom:38px;background-image:repeating-radial-gradient(circle at -5% 110%,#0000 0 10px,#1f5a8a12 10px 11px),repeating-radial-gradient(circle at 95% 0%,#0000 0 9px,#b0707c12 9px 10px),linear-gradient(200deg,#f7f3ea,#eee7d6)}
+.pp-pg p{margin:0 0 12px}
+.pp-wm{position:absolute;right:-30px;bottom:-40px;font:800 190px/1 Archivo;color:#18233b08;letter-spacing:-.06em;pointer-events:none}
+.pp-num{position:absolute;top:12px;font:600 11px "IBM Plex Mono",monospace;color:#8a8370;letter-spacing:.14em}
+.pp-pg.l .pp-num{left:18px}.pp-pg.r .pp-num{right:18px}
+.pp-serial{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid;gap:5px}
+.pp-serial i{width:6px;height:6px;border-radius:50%;background:#18233b22;box-shadow:inset 0 1px 1px #0003}
+.pp-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #18233b26;padding-bottom:10px;margin-bottom:18px}
+.pp-hdr b{display:block;font:700 12px "IBM Plex Mono",monospace;letter-spacing:.16em}
+.pp-hdr span{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#7a7465}
+.pp-dv{font:600 15px "Noto Sans Devanagari",sans-serif;color:var(--plum)}
+.pp-me{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:center}
+.pp-me img{width:100%;max-width:250px;filter:drop-shadow(0 14px 16px #18233b33)}
+.pp-me h3{font:800 clamp(24px,2.5vw,31px)/1.08 Archivo,sans-serif;margin:0 0 12px;letter-spacing:-.02em}
+.pp-me h3 em{font:700 1.22em Caveat,cursive;color:var(--plum)}
+.pp-mrz{position:absolute;left:0;right:0;bottom:0;padding:10px clamp(22px,3vw,38px) 14px;background:#ffffff70;border-top:1px dashed #18233b30;font:500 clamp(10.5px,1.05vw,13px)/1.5 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#3a3f4a;white-space:nowrap;overflow:hidden}
+.pp-trail{margin-top:14px}
+.pp-trail svg{display:block;width:100%;height:auto;overflow:visible}
+.pp-trail .tp{fill:none;stroke:var(--red);stroke-width:2.4;stroke-dasharray:1 9;stroke-linecap:round}
+.pp-trail .o{fill:#fff;stroke:var(--ink);stroke-width:2}.pp-trail .i{fill:var(--sun)}.pp-trail .last .i{fill:var(--red)}
+.pp-trail text{font:700 13.5px Archivo,sans-serif;fill:var(--ink)}
+.pp-trail .nx{font:700 22px Caveat,cursive;fill:var(--plum)}
+.pp-stamp{position:absolute;right:26px;bottom:22px;width:112px;height:112px;border-radius:50%;border:3px double var(--teal);color:var(--teal);display:grid;place-content:center;text-align:center;transform:rotate(-14deg);opacity:.75;font:700 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.1em}
+.pp-stamp b{display:block;font:800 18px Archivo;letter-spacing:0}
+/* cover: closes over the right page, swings open on first scroll */
+.pp-cover{position:absolute;top:0;right:0;width:50%;height:100%;border:0;cursor:pointer;transform-origin:left center;transition:transform .9s cubic-bezier(.6,.05,.2,1);backface-visibility:hidden;border-radius:4px 18px 18px 4px;
+ background:#1b2a4a;background-image:radial-gradient(#ffffff0d 1px,#0000 1.4px);background-size:5px 5px;box-shadow:inset 10px 0 18px #0000004d,0 18px 40px #18233b40;color:#e2c47a;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;font-family:"IBM Plex Mono",monospace}
+.pp-cover b{font:700 clamp(15px,1.6vw,19px) "IBM Plex Mono",monospace;letter-spacing:.32em;margin-top:6px}
+.pp-cover .pp-name{font:800 clamp(20px,2.2vw,26px) Archivo,sans-serif;letter-spacing:.12em;color:#f0d796}
+.pp-cover small{font:500 12px "Instrument Sans",sans-serif;color:#e2c47aaa;margin-top:18px}
+.pp-seal{width:92px;height:92px;border-radius:50%;border:2px solid #e2c47a;box-shadow:0 0 0 5px #1b2a4a,0 0 0 6px #e2c47a88;display:grid;place-items:center;font:800 34px Archivo;letter-spacing:-.04em}
+.pp-chip{position:absolute;bottom:26px;width:34px;height:22px;border:1.6px solid #e2c47a;border-radius:4px;background:linear-gradient(90deg,#0000 45%,#e2c47a 45% 55%,#0000 55%),linear-gradient(#0000 45%,#e2c47a 45% 55%,#0000 55%)}
+.pport:not(.open){transform:translateX(-25%);background-color:transparent;background-image:none;box-shadow:none}
+.pport{transition:transform .85s cubic-bezier(.6,.05,.2,1),background-color .4s .35s,box-shadow .4s .35s}
+.pport:not(.open) .pp-spread::after{opacity:0}
+.pport:not(.open) .pp-pg.l{opacity:0}
+.pp-pg.l{transition:opacity .5s .25s}
+.pport.open .pp-cover{transform:rotateY(-180deg);pointer-events:none}
+@media(max-width:780px){
+.pport{padding:10px}
+.pp-spread{grid-template-columns:1fr}.pp-spread::after{display:none}
+.pp-pg{min-height:0}.pp-pg.r{padding-bottom:120px}
+.pp-me{grid-template-columns:120px minmax(0,1fr);align-items:start}
+.pp-wm{font-size:120px}
+.pp-cover{width:100%;border-radius:12px;transition:transform 1s cubic-bezier(.6,.05,.2,1),opacity .5s .45s}
+.pport.open .pp-cover{opacity:0}
+.pport:not(.open){transform:none}.pport:not(.open) .pp-pg.l{opacity:1}}
+@media(max-width:420px){.pp-me{grid-template-columns:1fr}.pp-me img{max-width:200px;margin:0 auto}}
+/* beyond the resume: plain photos, no polaroid frame */
+.pol{padding:0;background:none;box-shadow:none;border-radius:12px;overflow:hidden;transform:none}
+.pol::after{display:none}
+.pol img{border-radius:12px;box-shadow:0 8px 20px #18233b26}
+.pol:hover,.pol:focus-visible{transform:translateY(-4px) scale(1.03);box-shadow:none}
+@media(max-width:780px){.pp-pg{padding-top:42px}.pp-trail text{font-size:17px}.pp-trail .nx{font-size:26px}}
 </style>
 
 <div class="flash" id="flash"></div>
@@ -498,7 +558,7 @@ button.it:hover .tip{opacity:1}
 <main class="below">
 <div class="g"><div class="wrap proof">
  <p>Strategy and operations professional with <b>5+ years</b> driving growth, commercial execution and operational scale across <b>Europe and Asia</b>.</p>
- <div class="nums"><div><b>€350K+</b><span>revenue closed</span></div><div><b>₹20L</b><span>monthly P&amp;L built 0→1</span></div><div><b>10×</b><span>bookings in 6 months</span></div><div><b>40+</b><span>international projects, 93% on time</span></div></div>
+ <div class="nums"><div><b>€350K+</b><span>revenue closed</span></div><div><b>₹20L</b><span>monthly P&amp;L built 0→1</span></div><div><b>10×</b><span>bookings in 6 months</span></div><div><b>40+</b><span>international projects, 90% on time</span></div></div>
 </div></div>
 
 <section class="sec g" id="impact"><div class="wrap"><h2>Impact at work</h2><p class="sub">Five results, as boarding passes. Open one for the problem, what I did and the result.</p><div class="tix" id="tix"></div></div></section>
@@ -524,30 +584,27 @@ button.it:hover .tip{opacity:1}
 <section class="sec g" id="skills"><div class="wrap"><h2>Skills</h2><p class="sub">What I pack for every project.</p><div class="skills2"><div><div class="baggrp">BUSINESS</div><div class="bag" id="bag1"></div></div><div><div class="baggrp">TECHNICAL</div><div class="bag" id="bag2"></div></div></div></div></section>
 
 <div class="sky" aria-hidden="true" style="--from:#0000;--to:#f3efe6"><span class="cloud" style="left:6%;top:31%;transform:scale(0.6)"></span><span class="cloud" style="left:39%;top:28%;transform:scale(0.6)"></span><span class="cloud" style="left:78%;top:46%;transform:scale(0.6)"></span></div>
-<section class="sec g jr" id="about"><div class="wrap"><h2>About me</h2><p class="sub">My travel journal. It opens as you reach it; use the arrows to turn the page.</p>
+<section class="sec g jr" id="about"><div class="wrap"><h2>About me</h2><p class="sub">Two pages from my passport.</p>
  <div class="bookpin" id="bookpin"><div class="bookstage" id="bookstage">
- <div class="book" id="book">
-  <div class="spread on" data-s="0">
-   <div class="page l"><div class="lp"><div class="tape"><img src="taruni.jpg" alt="Taruni Gupta"><em>me, mid-plan</em></div>
-    <div><h3>Hi, I'm Taruni</h3><p>I started in hotel kitchens and front desks, learned operations on a McDonald's floor, ran the Singapore desk at a travel-tech startup, and sold exhibition stands across Europe and Asia.</p><p>The thread through all of it: take something messy, find the route, and make sure it lands on time.</p></div></div>
-    <div class="chips"><span>Bhilwara-born</span><span>Hospitality → Strategy</span><span>Based in Gurugram</span></div></div>
-   <div class="page r"><h3>Off the clock</h3><p class="hand">Most of my holidays start as a spreadsheet. Long trips mean a sketchbook in my bag; I draw mandalas on trains and in airport lounges.</p>
-    <ul class="places hand"><li>Singapore</li><li>Malaysia</li><li>Mumbai</li><li>Jaipur</li><li>Goa</li><li>Rishikesh</li><li class="next">Japan</li><li class="next">Portugal</li></ul>
-    <div class="stub"><span>NEXT FLIGHT</span><span>CLASS</span><b>GGN → ?</b><b>Curious</b></div>
-    <p style="font-size:12px;color:#9a8f80;margin:14px 0 0">Sample places; swap in your own trips.</p></div>
+ <div class="pport" id="pport"><div class="pp-spread">
+  <div class="pp-pg l"><span class="pp-num">PAGE 02</span><div class="pp-wm" aria-hidden="true">TG</div>
+   <div class="pp-hdr"><div><b>HOLDER</b><span>TARUNI GUPTA · TG2027</span></div><div class="pp-dv" lang="hi">तरुणी</div></div>
+   <div class="pp-me"><img src="images/taruni-cutout.webp" alt="Taruni Gupta" loading="lazy">
+    <div><h3>Comfortable without a <em>playbook.</em></h3>
+     <p>I&rsquo;ve always enjoyed figuring things out, especially when there isn&rsquo;t a ready-made playbook. Over the years, that has meant building processes, growing a business, handling customers, managing teams and figuring out how to get things done when plans change.</p>
+     <p>I like being close to the action, asking questions, connecting the dots and taking ownership of getting things across the finish line.</p></div></div>
+   <div class="pp-mrz" aria-hidden="true">P&lt;TGGUPTA&lt;&lt;TARUNI&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>TG2027&lt;&lt;STRATEGY&lt;EXECUTION&lt;&lt;FO&lt;COS&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
   </div>
-  <div class="spread" data-s="1">
-   <div class="page l"><h3>Lessons from the road</h3>
-    <div class="lesson"><div class="pin" style="background:var(--red)">SIN</div><div><b>Price for the market you're in.</b><span>Repricing Singapore took bookings 10× in six months.</span></div></div>
-    <div class="lesson"><div class="pin" style="background:var(--teal)">EU</div><div><b>Speed is a sales strategy.</b><span>Proposals within 24 hours helped close €350K across 12 projects.</span></div></div>
-    <div class="lesson"><div class="pin" style="background:var(--sun);color:var(--ink)">AMD</div><div><b>Coach the floor, not just the numbers.</b><span>Structured coaching halved attrition and promoted four people.</span></div></div></div>
-   <div class="page r"><h3>Packing list</h3><p class="hand">What goes in the bag for every new project:</p>
-    <ul class="places hand" style="grid-template-columns:1fr"><li>A milestone tracker before day one</li><li>The P&amp;L, reconciled weekly</li><li>One honest call with every vendor</li><li>Cutting chai, strong</li><li class="next">Room for the unexpected</li></ul></div>
+  <div class="pp-pg r"><span class="pp-num">PAGE 03 · VISAS</span><div class="pp-serial" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="pp-hdr"><div><b>OFF THE CLOCK</b><span>ENTRIES &amp; EXITS</span></div></div>
+   <p>Most of my holidays start in Excel. I like planning long trips, figuring out routes and finding places worth exploring.</p>
+   <p>I usually carry a sketchbook too. Long train journeys and airport lounges are my favourite places to draw mandalas.</p>
+   <div class="pp-trail" id="pptrail"></div>
+   <div class="pp-stamp" aria-hidden="true"><div>ADMITTED<b>7 STOPS</b>&amp; COUNTING</div></div>
   </div>
-  <button class="cover" id="cover" aria-label="Open the travel journal"><div><h3>Travel Journal</h3><small>Click to open</small></div>
-   <span class="stk" style="left:12%;top:10%;background:var(--sun);color:var(--ink)">SIN</span><span class="stk" style="right:16%;bottom:12%;background:#9fd3c7;color:var(--ink);transform:rotate(10deg)">DEL</span></button>
  </div>
- <div class="pager"><button id="pgPrev" disabled>← Prev page</button><span id="pgNum">Page 1 of 2</span><button id="pgNext">Next page →</button></div>
+ <button class="pp-cover" id="cover" aria-label="Open the passport"><span class="pp-chip" aria-hidden="true"></span><span class="pp-seal" aria-hidden="true">TG</span><b>TRAVEL DOCUMENT</b><span class="pp-name">TARUNI GUPTA</span><small>Scroll or tap to open</small></button>
+ </div>
  </div></div>
 </div></section>
 <div class="sky" aria-hidden="true" style="--from:#f3efe6;--to:#0000"><span class="cloud" style="left:3%;top:36%;transform:scale(0.8)"></span><span class="cloud" style="left:42%;top:21%;transform:scale(0.5)"></span><span class="cloud" style="left:78%;top:47%;transform:scale(0.6)"></span></div>
@@ -591,11 +648,11 @@ const BOOKING_URL='https://calendar.app.google/ytcNLVYzUjACzuq19';
 
 const ICON={'plane':'<path d="M2 21h20"/><path d="M6.4 17.4 3.5 17 2 13.6l1.2-.6a2 2 0 0 1 1.8 0l.6.3a2 2 0 0 0 1.8 0L9 12 6 6.3l1-.5a2 2 0 0 1 2 .2l4 3a2 2 0 0 0 2.1.2l4.2-2a2.4 2.4 0 0 1 1.7-.2l.6.2a1.4 1.4 0 0 1 .8 2l-.4.7a2.4 2.4 0 0 1-1 1L7.6 17.2a2 2 0 0 1-1.2.2z"/>','euro':'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4.2 4.2 0 1 0 0 6.8"/><path d="M7 10.8h6.5M7 13.4h6.5"/>','cal':'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.2 2 2 4-4"/>','head':'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.8" y="14" width="4.4" height="6.5" rx="1.6"/><rect x="16.8" y="14" width="4.4" height="6.5" rx="1.6"/><path d="M19 20.5a3 3 0 0 1-3 2h-2.5"/>','team':'<circle cx="9" cy="8" r="3.4"/><path d="M2.6 20a6.4 6.4 0 0 1 12.8 0"/><path d="M15.8 4.7a3.4 3.4 0 0 1 0 6.6"/><path d="M18.4 14.6A6.4 6.4 0 0 1 21.4 20"/>'};
 const IMPACT=[
- {slug:'singapore-10x',icon:'plane',lb:'BOOKINGS · SIN',metric:'10×',title:'Scaled Singapore bookings 10× in six months',summary:'Owned a 0→1 ₹20L/month P&L at TravClan and repriced the destination.',company:'TravClan',year:'2022–23',tags:'P&L, Pricing, Partnerships',problem:'Singapore was a small, under-priced destination on a B2B travel platform, with thin margins and few repeat agents.',approach:'Repriced packages against the market, secured DMC partnerships to lower per-booking cost, and signed alliances with Genting and Cordelia for exclusive inventory at $20 less per booking.',result:'Bookings grew 10× in six months, Singapore revenue rose 15%, and the desk ran as a ₹20L/month P&L.'},
- {slug:'eur-350k',icon:'euro',lb:'REVENUE CLOSED',metric:'€350K',title:'Closed €350K across 12 exhibition projects',summary:'Consultative selling across Europe & Asia, with proposals out in 24 hours.',company:'Fountainhead',year:'2023–26',tags:'B2B sales, Pipeline',problem:'Exhibitors buy on tight budgets and tighter deadlines; slow proposals lost deals to local agencies.',approach:'Built a 7–8 month pipeline from prospecting to close, sent proposals within 24 hours, fitted each design to the client budget, and opened new market segments in Europe and Asia.',result:'€350K revenue from 12 projects closed independently.'},
- {slug:'on-time',icon:'cal',lb:'ON-TIME RATE',metric:'93%',title:'Delivered 40+ international exhibitions on time',summary:'Milestone trackers across 5–6 parallel projects and weekly drawing audits.',company:'Fountainhead',year:'2023–26',tags:'Program mgmt, Risk',problem:'Running 5–6 international builds at once risked organiser rework and missed show dates.',approach:'Built milestone trackers per project and audited 3–4 technical drawings every week for compliance.',result:'40+ projects across 3,500+ sq.m. with 93% on-time completion, 91% client satisfaction and 19% repeat business.'},
- {slug:'escalations',icon:'head',lb:'ESCALATIONS',metric:'−20%',title:'Cut customer escalations by redesigning itineraries',summary:'5–6 in 10 bookings drew complaints; a new itinerary format fixed it.',company:'TravClan',year:'2022–23',tags:'Ops, CX',problem:'Five to six of every ten bookings drew a complaint, most traced to unclear itineraries.',approach:'Redesigned the itinerary document and the hand-off to agents and vendors, and moved payments to direct SGD/USD settlement for clearer finances.',result:'Customer escalations fell 20% across 250+ monthly bookings.'},
- {slug:'attrition',icon:'team',lb:'CREW ATTRITION',metric:'−50%',title:"Halved crew attrition at McDonald's",summary:'Structured coaching on the floor; four crew members promoted.',company:"McDonald's",year:'2018–19',tags:'People, Ops',problem:'High crew turnover kept the store short-staffed and kept training costs high.',approach:'Introduced structured, shift-level coaching and feedback for the crew.',result:'Attrition fell 50% and four crew members were promoted.'}];
+ {slug:'singapore-10x',icon:'plane',lb:'BOOKINGS · SIN',metric:'10×',title:'Scaled Singapore bookings 10× in six months',summary:"Built and owned Singapore's destination business, growing it into a ₹20L/month P&L.",company:'TravClan',year:'2022–23',tags:'P&L, Pricing, Partnerships',problem:'Singapore had low booking volumes, thin margins and limited repeat-agent traction on the B2B travel platform.',approach:'Reworked package pricing against market benchmarks, built DMC partnerships to lower booking costs, and secured exclusive inventory through Genting and Cordelia at $20 less per booking.',result:'Bookings grew 10× in six months, Singapore revenue increased 15%, and the destination business reached a ₹20L/month P&L.'},
+ {slug:'eur-350k',icon:'euro',lb:'REVENUE CLOSED',metric:'€350K',title:'Closed €350K across 12 international exhibition projects',summary:'Independently managed the complete B2B sales cycle across Europe and Asia, from prospecting to contract closure.',company:'Fountainhead',year:'2023–26',tags:'B2B Sales, Pipeline Management',problem:'Exhibitors work with tight budgets and shorter timelines, making quick proposals and tailored solutions critical to winning projects.',approach:'Managed the entire sales cycle, from lead generation and client discussions to design proposals, budget negotiations and contract closure. Maintained a 7–8 month pipeline and delivered proposals within 24 hours.',result:'Independently closed 12 exhibition projects worth €350K across European and Asian markets.'},
+ {slug:'on-time',icon:'cal',lb:'ON-TIME RATE',metric:'90%',title:'Delivered 40+ international exhibition projects',summary:'Coordinated 5–6 parallel projects through milestone tracking, technical checks and execution follow-ups.',company:'Fountainhead',year:'2023–26',tags:'Program Management, Project Execution, Client Management',problem:'Managing multiple international exhibition builds simultaneously meant tight deadlines, changing client requirements and strict organiser compliance.',approach:'Created project-wise milestone trackers, reviewed 3–4 technical drawings every week for compliance, and coordinated with clients, designers and vendors to keep execution on track.',result:'Delivered 40+ projects across 3,500+ sq.m., achieving 90% on-time completion, 90% client satisfaction and 20% repeat business.'},
+ {slug:'escalations',icon:'head',lb:'ESCALATIONS',metric:'−20%',title:'Reduced customer escalations through clearer itineraries',summary:'Redesigned travel itineraries and improved the information shared with agents and customers.',company:'TravClan',year:'2022–23',tags:'Operations, Process Improvement, Customer Experience',problem:'Around 5–6 in every 10 bookings generated complaints, with unclear or incomplete itineraries emerging as a recurring issue.',approach:'Redesigned the itinerary format and improved the handover of booking information between agents and vendors, making trip details clearer and easier to follow.',result:'Customer escalations fell by 20% across a business handling 250+ monthly bookings.'},
+ {slug:'attrition',icon:'team',lb:'CREW ATTRITION',metric:'−50%',title:'Halved crew attrition through structured coaching',summary:'Trained and mentored crew members, supporting four internal promotions.',company:"McDonald's",year:'2018–19',tags:'People Management, Team Development, Coaching',problem:'High crew turnover disrupted daily operations, increased training requirements and made consistent team performance difficult.',approach:'Introduced structured, shift-level coaching and regular feedback, while training crew members and preparing them for internal promotion interviews and assessments.',result:'Reduced crew attrition by 50% and developed four crew members who progressed into higher roles.'}];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -810,18 +867,14 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
   if(href&&/^https?:/.test(href)&&!href.includes(location.hostname))return track('outbound_click',{...base,link_url:href});
   track('ui_click',{...base,link_url:href})},true)}
 
-/* ---------- journal ---------- */
-const book=$('#book'),spreads=[...book.querySelectorAll('.spread')],bmq=matchMedia('(max-width:780px)');let pg=0;
-const total=()=>bmq.matches?spreads.length*2:spreads.length;
+/* ---------- about: passport ---------- */
+const book=$('#pport');
 const openBook=via=>{if(book.classList.contains('open'))return;book.classList.add('open');track('journal_open',{trigger:via||'click'})};
-const show=()=>{const n=total();pg=Math.max(0,Math.min(n-1,pg));const sp=bmq.matches?pg>>1:pg;spreads.forEach((x,i)=>x.classList.toggle('on',i===sp));
- book.dataset.side=bmq.matches?String(pg&1):'';$('#pgNum').textContent=`Page ${pg+1} of ${n}`;$('#pgPrev').disabled=pg===0;$('#pgNext').disabled=pg===n-1};
-const go=d=>{openBook();pg+=d;show();track('journal_page',{page:pg+1})};
-bmq.addEventListener('change',()=>{pg=0;show();sizePin()});show();
 $('#cover').onclick=()=>openBook('click');
-$('#pgPrev').onclick=()=>go(-1);$('#pgNext').onclick=()=>go(1);
-book.tabIndex=-1;book.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
-/* the journal holds still for 40% of a screen: the first scroll opens it, then the page moves on */
+{const STOPS=['Mumbai','Gujarat','Rajasthan','Dehradun','Dharamshala','McLeodganj','Shillong'];
+ const W=480,H=230,pts=[[30,50],[130,26],[235,58],[345,30],[440,88],[330,160],[180,190]];
+ let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];const mx=(x0+x1)/2;d+=` C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}`}
+ $('#pptrail').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Places I've travelled: ${STOPS.join(', ')}"><path class="tp" d="${d}"/>${pts.map(([x,y],i)=>`<g class="ts${i===pts.length-1?' last':''}"><circle class="o" cx="${x}" cy="${y}" r="9"/><circle class="i" cx="${x}" cy="${y}" r="4.5"/><text x="${x}" y="${y+(i%2?-17:26)}" text-anchor="middle">${STOPS[i]}</text></g>`).join('')}<text class="nx" x="${pts[6][0]-60}" y="${pts[6][1]+4}" text-anchor="end">next stop: ?</text></svg>`}
 const bpin=$('#bookpin'),stage=$('#bookstage');let stickTop=0;
 function sizePin(){if(RM){bpin.style.height='';stage.style.position='static';return}
  const navh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh'))||74,h=stage.offsetHeight,avail=innerHeight-navh;
